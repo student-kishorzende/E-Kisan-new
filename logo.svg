@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- Background transparent -->
+  <!-- Center leaf (tall) -->
+  <path d="M100 20 C85 40 78 70 80 100 C82 115 90 125 100 130 C110 125 118 115 120 100 C122 70 115 40 100 20Z" fill="#3d5a1e"/>
+  <!-- Center stem line -->
+  <line x1="100" y1="130" x2="100" y2="155" stroke="#1a2a0a" stroke-width="3"/>
+  <circle cx="100" cy="108" r="4" fill="#1a2a0a"/>
+
+  <!-- Left leaf -->
+  <path d="M100 130 C80 110 50 100 30 105 C25 115 35 130 55 135 C70 138 88 135 100 130Z" fill="#3d5a1e"/>
+  <!-- Left stem line -->
+  <line x1="100" y1="130" x2="45" y2="118" stroke="#1a2a0a" stroke-width="2.5"/>
+  <circle cx="48" cy="119" r="4" fill="#1a2a0a"/>
+
+  <!-- Right leaf -->
+  <path d="M100 130 C120 110 150 100 170 105 C175 115 165 130 145 135 C130 138 112 135 100 130Z" fill="#3d5a1e"/>
+  <!-- Right stem line -->
+  <line x1="100" y1="130" x2="155" y2="118" stroke="#1a2a0a" stroke-width="2.5"/>
+  <circle cx="152" cy="119" r="4" fill="#1a2a0a"/>
+
+  <!-- Water/ground waves -->
+  <path d="M55 160 Q70 153 85 160 Q100 167 115 160 Q130 153 145 160" fill="none" stroke="#3d5a1e" stroke-width="3" stroke-linecap="round"/>
+  <path d="M60 172 Q75 165 90 172 Q105 179 120 172 Q135 165 140 172" fill="none" stroke="#3d5a1e" stroke-width="3" stroke-linecap="round"/>
+</svg>

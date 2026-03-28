@@ -1,0 +1,20 @@
+[{
+  "_id": {
+    "$oid": "69c6b9a7cc912309d625eb56"
+  },
+  "name": "Sanket Patu",
+  "email": "sanket@ekisan.com",
+  "password": "$2a$10$aRJWm9JtpWLQonAiAVIqhOdorgSYFmGiXRZqO9SkPjPLwc7TVgd0y",
+  "role": "farmer",
+  "phone": "",
+  "location": "",
+  "farmDesc": "",
+  "photo": "",
+  "createdAt": {
+    "$date": "2026-03-27T17:08:55.558Z"
+  },
+  "updatedAt": {
+    "$date": "2026-03-27T17:08:55.558Z"
+  },
+  "__v": 0
+}]

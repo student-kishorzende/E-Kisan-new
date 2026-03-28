@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Marketplace &#8211; E-Kisan</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    .mp-layout{display:flex;min-height:100vh;padding-top:80px;max-width:1280px;margin:0 auto;gap:32px;padding-left:24px;padding-right:24px;padding-bottom:60px}
+    .mp-sidebar{width:260px;flex-shrink:0;align-self:flex-start;position:sticky;top:88px;max-height:calc(100vh - 100px);overflow-y:auto}
+    .mp-sidebar-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:20px}
+    .mp-sidebar-card h3{font-size:15px;font-weight:700;margin-bottom:16px}
+    .filter-group{margin-bottom:20px}
+    .filter-label{font-size:12px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+    .filter-option{display:flex;align-items:center;gap:10px;padding:8px 0;cursor:pointer;font-size:14px;color:var(--text3);transition:var(--transition)}
+    .filter-option:hover{color:var(--primary)}
+    .filter-option input[type="checkbox"]{accent-color:var(--primary);width:16px;height:16px}
+    .price-range{display:flex;gap:8px;align-items:center}
+    .price-input{background:var(--surface2);border:1px solid var(--border2);color:var(--text);padding:8px 10px;border-radius:8px;font-size:13px;width:80px;outline:none}
+    .price-input:focus{border-color:var(--primary)}
+    .mp-main{flex:1}
+    .mp-topbar{display:flex;align-items:center;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+    .mp-search{flex:1;min-width:200px;position:relative}
+    .mp-search input{width:100%;background:var(--surface);border:1px solid var(--border);color:var(--text);padding:12px 16px 12px 44px;border-radius:12px;font-size:14px;outline:none;transition:var(--transition)}
+    .mp-search input:focus{border-color:var(--primary)}
+    .mp-search i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text3)}
+    .mp-select{background:var(--surface);border:1px solid var(--border);color:var(--text);padding:12px 16px;border-radius:12px;font-size:14px;outline:none;cursor:pointer}
+    .mp-results{font-size:14px;color:var(--text3);white-space:nowrap}
+    .cat-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+    .cat-tab{padding:8px 18px;border-radius:100px;font-size:13px;font-weight:600;cursor:pointer;border:1px solid var(--border2);background:none;color:var(--text3);transition:var(--transition)}
+    .cat-tab:hover{border-color:var(--primary);color:var(--primary)}
+    .cat-tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+    .mp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .mp-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:var(--transition)}
+    .mp-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-green);border-color:var(--primary)}
+    .mp-img{height:160px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:64px;position:relative}
+    .mp-badge{position:absolute;top:10px;left:10px;background:var(--primary);color:#fff;font-size:10px;font-weight:700;padding:3px 10px;border-radius:100px}
+    .mp-badge.organic{background:#16a34a}
+    .mp-badge.hot{background:var(--red)}
+    .mp-badge.new{background:var(--accent)}
+    .mp-body{padding:16px}
+    .mp-cat{font-size:11px;font-weight:600;color:var(--primary);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+    .mp-name{font-size:15px;font-weight:700;margin-bottom:4px}
+    .mp-farmer{font-size:12px;color:var(--text3);margin-bottom:6px}
+    .mp-rating{font-size:12px;color:#f59e0b;margin-bottom:10px}
+    .mp-rating span{color:var(--text3);margin-left:4px}
+    .mp-footer{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+    .mp-price{font-size:22px;font-weight:800;color:var(--primary)}
+    .mp-unit{font-size:12px;color:var(--text3)}
+    .mp-actions{display:flex;gap:8px}
+    .mp-actions .btn-cart{flex:1;text-align:center}
+    .btn-buy{flex:1;background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;border:none;padding:8px 12px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:var(--transition)}
+    .btn-buy:hover{transform:translateY(-1px);box-shadow:0 4px 15px rgba(59,130,246,0.4)}
+    .qty-btn-sm{width:28px;height:28px;border-radius:6px;background:var(--surface2);border:1px solid var(--border2);color:var(--text);cursor:pointer;font-size:14px;transition:var(--transition)}
+    .qty-btn-sm:hover{border-color:var(--primary);color:var(--primary)}
+    .wishlist-btn{width:36px;height:36px;border-radius:8px;background:var(--surface2);border:1px solid var(--border2);color:var(--text3);cursor:pointer;transition:var(--transition);display:flex;align-items:center;justify-content:center}
+    .wishlist-btn:hover,.wishlist-btn.active{color:var(--red);border-color:var(--red)}
+    .cart-float{position:fixed;bottom:110px;left:32px;z-index:998;background:var(--primary);color:#fff;padding:14px 20px;border-radius:100px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 8px 30px rgba(34,197,94,0.4);display:flex;align-items:center;gap:10px;transition:var(--transition)}
+    .cart-float:hover{transform:translateY(-2px)}
+    .cart-count{background:#fff;color:var(--primary);width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.75);backdrop-filter:blur(8px);z-index:9999;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:var(--transition)}
+    .modal-overlay.open{opacity:1;pointer-events:all}
+    .modal{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:32px;width:520px;max-width:95vw;transform:scale(0.9);transition:var(--transition);max-height:90vh;overflow-y:auto}
+    .modal-overlay.open .modal{transform:scale(1)}
+    .modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+    .modal-header h3{font-size:20px;font-weight:700}
+    .modal-close{background:none;border:none;color:var(--text3);font-size:22px;cursor:pointer}
+    .payment-methods{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+    .payment-method{border:2px solid var(--border2);border-radius:12px;padding:14px;text-align:center;cursor:pointer;transition:var(--transition)}
+    .payment-method:hover,.payment-method.selected{border-color:var(--primary);background:rgba(34,197,94,0.05)}
+    .payment-method i{font-size:22px;color:var(--primary);margin-bottom:6px;display:block}
+    .payment-method span{font-size:13px;font-weight:600}
+    .form-group{margin-bottom:14px}
+    .form-label{display:block;font-size:13px;font-weight:600;color:var(--text2);margin-bottom:6px}
+    .form-input{width:100%;background:var(--surface2);border:1px solid var(--border2);color:var(--text);padding:11px 14px;border-radius:10px;font-size:14px;outline:none;transition:var(--transition);font-family:inherit}
+    .form-input:focus{border-color:var(--primary)}
+    .summary-row{display:flex;justify-content:space-between;padding:8px 0;font-size:14px;border-bottom:1px solid var(--border2)}
+    .summary-row:last-child{border:none;font-size:16px;font-weight:800;color:var(--primary)}
+    .summary-row span:first-child{color:var(--text3)}
+    @media(max-width:1024px){.mp-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:768px){.mp-layout{flex-direction:column}.mp-sidebar{width:100%;position:static;max-height:none;overflow-y:visible}.mp-sidebar-card{position:static}.mp-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:480px){.mp-grid{grid-template-columns:1fr}}
+  </style>
+  <style>.lang-btn{background:none;border:1px solid var(--border2);color:var(--text3);padding:3px 8px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;transition:var(--transition)}.lang-btn:hover,.lang-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo" style="text-decoration:none">
+      <img src="logo.svg" class="logo-img" alt="E-Kisan Logo"/>
+      <span class="logo-text">E-<span class="logo-accent">Kisan</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="marketplace.html" class="nav-link active">Marketplace</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-theme" id="themeToggle" onclick="toggleTheme()"><i class="fas fa-moon"></i></button>
+      <button class="btn-cart" onclick="openCartModal()" style="position:relative">
+        <i class="fas fa-shopping-cart"></i> Cart
+        <span id="navCartCount" style="background:var(--red);color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:100px;margin-left:4px">0</span>
+      </button>
+      <a href="auth.html" class="btn-outline" id="loginBtn">Login</a>
+    </div>
+  </div>
+</nav>
+
+<div class="mp-layout">
+  <!-- SIDEBAR FILTERS -->
+  <aside class="mp-sidebar">
+    <div class="mp-sidebar-card">
+      <h3><i class="fas fa-filter" style="color:var(--primary)"></i> Filters</h3>
+      <div class="filter-group">
+        <div class="filter-label">Category</div>
+        <label class="filter-option"><input type="checkbox" onchange="applyFilters()" value="Diary" checked> &#x1F95B; Diary</label>
+        <label class="filter-option"><input type="checkbox" onchange="applyFilters()" value="Vegetables" checked> &#x1F966; Vegetables</label>
+        <label class="filter-option"><input type="checkbox" onchange="applyFilters()" value="Fruits" checked> &#x1F34E; Fruits</label>
+        <label class="filter-option"><input type="checkbox" onchange="applyFilters()" value="Grains" checked> &#x1F33E; Grains</label>
+        <label class="filter-option"><input type="checkbox" onchange="applyFilters()" value="Spices" checked> &#x1F336;&#xFE0F; Spices</label>
+        <label class="filter-option"><input type="checkbox" onchange="applyFilters()" value="Organic" checked> &#x1F33F; Organic</label>
+        <label class="filter-option"><input type="checkbox" onchange="applyFilters()" value="Honey" checked> &#x1F36F; Honey &amp; More</label>
+        <label class="filter-option"><input type="checkbox" onchange="applyFilters()" value="Seeds" checked> &#x1F331; Seeds</label>
+        <label class="filter-option"><input type="checkbox" onchange="applyFilters()" value="Fertilizers" checked> &#x1F4E6; Fertilizers</label>
+        <label class="filter-option"><input type="checkbox" onchange="applyFilters()" value="Pesticides" checked> &#x1F49A; Pesticides</label>
+        <label class="filter-option"><input type="checkbox" onchange="applyFilters()" value="Equipment" checked> &#x1F6A7; Equipment</label>
+      </div>
+      <div class="filter-group">
+        <div class="filter-label">Price Range (&#x20B9;)</div>
+        <div class="price-range">
+          <input type="number" class="price-input" id="minPrice" placeholder="Min" value="0" oninput="applyFilters()"/>
+          <span style="color:var(--text3)">&#8211;</span>
+          <input type="number" class="price-input" id="maxPrice" placeholder="Max" value="5000" oninput="applyFilters()"/>
+        </div>
+      </div>
+      <div class="filter-group">
+        <div class="filter-label">Rating</div>
+        <label class="filter-option"><input type="radio" name="rating" value="0" onchange="applyFilters()" checked> All Ratings</label>
+        <label class="filter-option"><input type="radio" name="rating" value="4" onchange="applyFilters()"> &#x2605; 4+ Stars</label>
+        <label class="filter-option"><input type="radio" name="rating" value="4.5" onchange="applyFilters()"> &#x2605; 4.5+ Stars</label>
+      </div>
+      <button class="btn-glass" style="width:100%;margin-top:8px" onclick="resetFilters()"><i class="fas fa-redo"></i> Reset Filters</button>
+    </div>
+    <!-- PINCODE DELIVERY CHECKER -->
+    <div class="mp-sidebar-card">
+      <h3><i class="fas fa-map-marker-alt" style="color:var(--primary)"></i> Check Delivery</h3>
+      <p style="font-size:13px;color:var(--text3);margin-bottom:12px">Enter pincode to check delivery availability</p>
+      <div style="display:flex;gap:8px">
+        <input type="text" class="price-input" id="pincodeInput" placeholder="e.g. 400001" maxlength="6" style="flex:1;width:auto"/>
+        <button class="btn-primary btn-sm" onclick="checkPincode()"><i class="fas fa-search"></i></button>
+      </div>
+      <div id="pincodeResult" style="margin-top:10px;font-size:13px"></div>
+    </div>
+    <!-- BULK ORDER -->
+    <div class="mp-sidebar-card" style="background:linear-gradient(135deg,rgba(34,197,94,0.1),rgba(59,130,246,0.05));border-color:rgba(34,197,94,0.3)">
+      <h3><i class="fas fa-boxes" style="color:var(--primary)"></i> Bulk Orders</h3>
+      <p style="font-size:13px;color:var(--text3);margin-bottom:12px">Order 50kg+ and get special wholesale pricing</p>
+      <a href="auth.html" class="btn-primary btn-sm" style="width:100%;justify-content:center;display:flex"><i class="fas fa-phone"></i> Contact for Bulk</a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="mp-main">
+    <div class="mp-topbar">
+      <div class="mp-search">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search fresh products..." oninput="applyFilters()"/>
+      </div>
+      <select class="mp-select" id="sortSelect" onchange="applyFilters()">
+        <option value="default">Sort: Relevance</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="rating">Top Rated</option>
+        <option value="name">Name A-Z</option>
+      </select>
+      <span class="mp-results" id="resultCount">Showing 0 products</span>
+    </div>
+
+    <div class="cat-tabs" id="catTabs">
+      <button class="cat-tab active" onclick="filterCat('All', this)">All</button>
+      <button class="cat-tab" onclick="filterCat('Diary', this)">&#x1F95B; Diary</button>
+      <button class="cat-tab" onclick="filterCat('Vegetables', this)">&#x1F966; Vegetables</button>
+      <button class="cat-tab" onclick="filterCat('Fruits', this)">&#x1F34E; Fruits</button>
+      <button class="cat-tab" onclick="filterCat('Grains', this)">&#x1F33E; Grains</button>
+      <button class="cat-tab" onclick="filterCat('Spices', this)">&#x1F336;&#xFE0F; Spices</button>
+      <button class="cat-tab" onclick="filterCat('Organic', this)">&#x1F33F; Organic</button>
+      <button class="cat-tab" onclick="filterCat('Honey', this)">&#x1F36F; Honey</button>
+      <button class="cat-tab" onclick="filterCat('Seeds', this)">&#x1F331; Seeds</button>
+      <button class="cat-tab" onclick="filterCat('Fertilizers', this)">&#x1F4E6; Fertilizers</button>
+      <button class="cat-tab" onclick="filterCat('Pesticides', this)">&#x1F49A; Pesticides</button>
+      <button class="cat-tab" onclick="filterCat('Equipment', this)">&#x2692;&#xFE0F; Equipment</button>
+    </div>
+
+    <div class="mp-grid" id="mpGrid"></div>
+  </main>
+</div>
+
+<!-- CART MODAL -->
+<div class="modal-overlay" id="cartModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3><i class="fas fa-shopping-cart" style="color:var(--primary)"></i> My Cart</h3>
+      <button class="modal-close" onclick="closeCartModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="cartModalItems"></div>
+    <div id="cartSummary" style="margin-top:16px"></div>
+    <div style="display:flex;gap:12px;margin-top:20px">
+      <button class="btn-glass" style="flex:1" onclick="closeCartModal()">Continue Shopping</button>
+      <button class="btn-primary" style="flex:1;padding:14px" onclick="openPaymentModal()"><i class="fas fa-lock"></i> Checkout</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="modal-overlay" id="paymentModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3><i class="fas fa-lock" style="color:var(--primary)"></i> Secure Checkout</h3>
+      <button class="modal-close" onclick="closePaymentModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div style="background:var(--surface2);border-radius:12px;padding:16px;margin-bottom:20px" id="payOrderSummary"></div>
+    <div class="form-group">
+      <label class="form-label">Delivery Address</label>
+      <input type="text" class="form-input" id="deliveryAddr" placeholder="Enter your full delivery address"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Phone Number</label>
+      <input type="tel" class="form-input" id="deliveryPhone" placeholder="+91 98765 43210"/>
+    </div>
+    <div class="filter-label" style="margin-bottom:12px">Payment Method</div>
+    <div class="payment-methods">
+      <div class="payment-method selected" onclick="selectPayMethod(this)"><i class="fas fa-credit-card"></i><span>Card</span></div>
+      <div class="payment-method" onclick="selectPayMethod(this)"><i class="fas fa-mobile-alt"></i><span>UPI</span></div>
+      <div class="payment-method" onclick="selectPayMethod(this)"><i class="fas fa-university"></i><span>Net Banking</span></div>
+      <div class="payment-method" onclick="selectPayMethod(this)"><i class="fas fa-wallet"></i><span>Wallet</span></div>
+    </div>
+    <div id="cardFields">
+      <div class="form-group"><label class="form-label">Card Number</label><input type="text" class="form-input" placeholder="4242 4242 4242 4242" maxlength="19" oninput="formatCard(this)"/></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="form-group"><label class="form-label">Expiry</label><input type="text" class="form-input" placeholder="MM/YY" maxlength="5"/></div>
+        <div class="form-group"><label class="form-label">CVV</label><input type="text" class="form-input" placeholder="123" maxlength="3"/></div>
+      </div>
+    </div>
+    <button class="btn-primary" style="width:100%;padding:16px;font-size:16px;margin-top:8px" onclick="processPayment()">
+      <i class="fas fa-lock"></i> Pay &#x20B9;<span id="payBtnAmount">0</span> via Razorpay
+    </button>
+    <p style="text-align:center;font-size:12px;color:var(--text3);margin-top:10px">&#x1F512; 256-bit SSL Encrypted &bull; Powered by Razorpay</p>
+  </div>
+</div>
+
+<!-- BUY NOW MODAL -->
+<div class="modal-overlay" id="buyNowModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3><i class="fas fa-bolt" style="color:var(--primary)"></i> Buy Now</h3>
+      <button class="modal-close" onclick="document.getElementById('buyNowModal').classList.remove('open')"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="buyNowProduct" style="display:flex;gap:16px;align-items:center;background:var(--surface2);border-radius:12px;padding:16px;margin-bottom:20px"></div>
+    <div class="form-group"><label class="form-label">Quantity</label><input type="number" class="form-input" id="buyNowQty" value="1" min="1" oninput="updateBuyNowTotal()"/></div>
+    <div class="form-group"><label class="form-label">Delivery Address</label><input type="text" class="form-input" id="buyNowAddr" placeholder="Enter full delivery address"/></div>
+    <div class="form-group"><label class="form-label">Phone</label><input type="tel" class="form-input" id="buyNowPhone" placeholder="+91 98765 43210"/></div>
+    <div class="payment-methods">
+      <div class="payment-method selected" onclick="selectPayMethod(this)"><i class="fas fa-credit-card"></i><span>Card</span></div>
+      <div class="payment-method" onclick="selectPayMethod(this)"><i class="fas fa-mobile-alt"></i><span>UPI</span></div>
+      <div class="payment-method" onclick="selectPayMethod(this)"><i class="fas fa-university"></i><span>Net Banking</span></div>
+      <div class="payment-method" onclick="selectPayMethod(this)"><i class="fas fa-wallet"></i><span>Wallet</span></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding:12px;background:var(--surface2);border-radius:10px">
+      <span style="color:var(--text3)">Total Amount</span>
+      <span style="font-size:22px;font-weight:800;color:var(--primary)" id="buyNowTotal">&#x20B9;0</span>
+    </div>
+    <button class="btn-primary" style="width:100%;padding:16px;font-size:16px" onclick="processBuyNow()">
+      <i class="fas fa-lock"></i> Confirm &amp; Pay
+    </button>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal" style="text-align:center;padding:48px 32px">
+    <div style="font-size:72px;margin-bottom:16px">&#x2705;</div>
+    <h2 style="font-size:24px;font-weight:800;margin-bottom:8px">Order Placed!</h2>
+    <p style="color:var(--text3);margin-bottom:8px">Your order has been confirmed.</p>
+    <p style="color:var(--primary);font-weight:700;font-size:18px" id="successOrderId"></p>
+    <p style="color:var(--text3);font-size:14px;margin-bottom:28px">Expected delivery: 1-2 business days</p>
+    <div style="display:flex;gap:12px;justify-content:center">
+      <button class="btn-glass" onclick="document.getElementById('successModal').classList.remove('open')">Continue Shopping</button>
+      <a href="customer-dashboard.html" class="btn-primary">Track Order</a>
+    </div>
+  </div>
+</div>
+
+<div class="cart-float" id="cartFloat" onclick="openCartModal()" style="display:none">
+  <i class="fas fa-shopping-cart"></i> Cart
+  <span class="cart-count" id="cartFloatCount">0</span>
+</div>
+
+<div class="chatbot-fab" id="chatbotFab" onclick="toggleChatbot()"><i class="fas fa-robot"></i><span class="chatbot-badge">AI</span></div>
+<div class="chatbot-window" id="chatbotWindow">
+  <div class="chatbot-header">
+    <div class="chatbot-info"><div class="chatbot-avatar"><i class="fas fa-robot"></i></div><div><strong>Kisan AI</strong><small>Online</small></div></div>
+    <button onclick="toggleChatbot()"><i class="fas fa-times"></i></button>
+  </div>
+  <div style="display:flex;gap:6px;padding:8px 16px;background:var(--surface2);border-bottom:1px solid var(--border)">
+    <span style="font-size:12px;color:var(--text3);align-self:center">Lang:</span>
+    <button id="langBtn_en" class="lang-btn active" onclick="setLang('en')">EN</button>
+    <button id="langBtn_hi" class="lang-btn" onclick="setLang('hi')">&#x939;&#x93F;&#x902;&#x926;&#x940;</button>
+    <button id="langBtn_mr" class="lang-btn" onclick="setLang('mr')">&#x92E;&#x930;&#x93E;&#x920;&#x940;</button>
+    <button id="langBtn_auto" class="lang-btn" onclick="setLang('auto')">Auto</button>
+  </div>
+  <div class="chatbot-messages" id="chatMessages">
+    <div class="chat-msg bot"><div class="msg-bubble">Hi! &#x1F44B; Looking for fresh farm products? I can help you find the best deals!<div class="quick-replies"><button onclick="quickReply('best diary products')">&#x1F95B; Diary</button><button onclick="quickReply('organic vegetables')">&#x1F33F; Organic</button><button onclick="quickReply('market prices')">&#x1F4B0; Prices</button></div></div></div>
+  </div>
+  <div class="chatbot-input"><input type="text" id="chatInput" placeholder="Ask about products..." onkeypress="handleChatKey(event)"/><button onclick="sendChat()"><i class="fas fa-paper-plane"></i></button></div>
+</div>
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="chatbot.js"></script>
+<script src="api.js"></script>
+<script src="marketplace.js"></script>
+</body>
+</html>

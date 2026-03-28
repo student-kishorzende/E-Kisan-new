@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Farmer Dashboard � E-Kisan</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="dashboard.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    .lang-btn{background:none;border:1px solid var(--border2);color:var(--text3);padding:3px 8px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;transition:var(--transition)}
+    .lang-btn:hover,.lang-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+    .btn-lang{background:none;border:1px solid var(--border2);color:var(--text3);padding:5px 10px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;transition:var(--transition)}
+    .btn-lang:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+  </style>
+</head>
+<body>
+<div class="dash-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="nav-logo">
+        <img src="logo.svg" class="logo-img" alt="E-Kisan Logo"/>
+        <span class="logo-text">E-<span class="logo-accent">Kisan</span></span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <button class="sidebar-link active" onclick="showPage('overview', this)"><i class="fas fa-th-large"></i> Overview</button>
+      <button class="sidebar-link" onclick="showPage('products', this)"><i class="fas fa-box-open"></i> My Products</button>
+      <button class="sidebar-link" onclick="showPage('add-product', this)"><i class="fas fa-plus-circle"></i> Add Product</button>
+      <button class="sidebar-link" onclick="showPage('orders', this)">
+        <i class="fas fa-shopping-cart"></i> Orders
+        <span class="badge" id="ordersBadge">0</span>
+      </button>
+      <div class="nav-section-label">Tools</div>
+      <button class="sidebar-link" onclick="showPage('analytics', this)"><i class="fas fa-chart-line"></i> Analytics</button>
+      <button class="sidebar-link" onclick="showPage('diary', this)"><i class="fas fa-book"></i> Crop Diary</button>
+      <button class="sidebar-link" onclick="showPage('weather', this)"><i class="fas fa-cloud-sun"></i> Weather</button>
+      <button class="sidebar-link" onclick="showPage('notifications', this)">
+        <i class="fas fa-bell"></i> Notifications
+        <span class="badge" id="notifBadge" style="display:none">0</span>
+      </button>
+      <div class="nav-section-label">Account</div>
+      <button class="sidebar-link" onclick="showPage('profile', this)"><i class="fas fa-user"></i> Profile</button>
+      <button class="sidebar-link" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar" id="userAvatar" style="overflow:hidden"></div>
+        <div><strong id="userName"></strong><small id="userEmail"></small></div>
+        <span class="user-role-badge role-farmer">Farmer</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="dash-main">
+    <header class="dash-topbar">
+      <button class="icon-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+      <span class="topbar-title" id="pageTitle">Overview</span>
+      <div class="topbar-actions">
+        <button class="btn-lang" id="langToggleBtn" onclick="toggleDashLang()">&#127760; हिंदी</button>
+        <button class="btn-theme" onclick="toggleTheme()"><i class="fas fa-moon"></i></button>
+        <button class="icon-btn" id="notifNavBtn" onclick="showPage('notifications', null)" style="position:relative">
+          <i class="fas fa-bell"></i>
+          <span id="notifNavDot" class="notif-dot" style="display:none"></span>
+        </button>
+        <a href="marketplace.html" class="btn-primary btn-sm"><i class="fas fa-store"></i> Marketplace</a>
+      </div>
+    </header>
+
+    <div class="dash-content">
+
+      <!-- OVERVIEW PAGE -->
+      <section class="page-section active" id="page-overview">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <div class="stat-card-icon" style="background:rgba(34,197,94,0.1);color:var(--primary)"><i class="fas fa-rupee-sign"></i></div>
+              <span class="stat-card-change change-up" id="earningsChange" style="display:none">&#8593; 12%</span>
+            </div>
+            <div class="stat-card-value" id="overviewEarnings">&#8377;0</div>
+            <div class="stat-card-label">Total Earnings</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <div class="stat-card-icon" style="background:rgba(59,130,246,0.1);color:var(--accent)"><i class="fas fa-shopping-cart"></i></div>
+              <span class="stat-card-change change-up" id="ordersChange" style="display:none">&#8593; 8%</span>
+            </div>
+            <div class="stat-card-value" id="overviewOrders">0</div>
+            <div class="stat-card-label">Total Orders</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <div class="stat-card-icon" style="background:rgba(139,92,246,0.1);color:var(--purple)"><i class="fas fa-box"></i></div>
+              <span class="stat-card-change change-up" id="productsChange" style="display:none">&#8593; 3</span>
+            </div>
+            <div class="stat-card-value" id="overviewProducts">0</div>
+            <div class="stat-card-label">Active Products</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <div class="stat-card-icon" style="background:rgba(249,115,22,0.1);color:var(--orange)"><i class="fas fa-star"></i></div>
+              <span class="stat-card-change change-up" id="ratingChange" style="display:none">&#8593; 0.2</span>
+            </div>
+            <div class="stat-card-value" id="overviewRating">&mdash;</div>
+            <div class="stat-card-label">Avg. Rating</div>
+          </div>
+        </div>
+        <div class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-header">
+              <h3>Sales Overview</h3>
+              <div class="chart-tabs">
+                <button class="chart-tab active" onclick="updateSalesChart('week', this)">Week</button>
+                <button class="chart-tab" onclick="updateSalesChart('month', this)">Month</button>
+                <button class="chart-tab" onclick="updateSalesChart('year', this)">Year</button>
+              </div>
+            </div>
+            <canvas id="salesChart" style="max-height:120px"></canvas>
+          </div>
+          <div class="chart-card">
+            <div class="chart-header"><h3>Product Performance</h3></div>
+            <canvas id="productChart" style="max-height:120px"></canvas>
+          </div>
+        </div>
+        <div class="table-card">
+          <div class="table-header">
+            <h3>Recent Orders</h3>
+            <div class="table-actions">
+              <input type="text" class="search-input" placeholder="Search orders..." oninput="filterTable(this, 'ordersTableBody')"/>
+              <button class="btn-primary btn-sm" onclick="showPage('orders', null)">View All</button>
+            </div>
+          </div>
+          <table>
+            <thead><tr><th>Order ID</th><th>Customer</th><th>Product</th><th>Qty</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead>
+            <tbody id="ordersTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PRODUCTS PAGE -->
+      <section class="page-section" id="page-products">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
+          <h2 style="font-size:24px;font-weight:800">My Products</h2>
+          <button class="btn-primary" onclick="showPage('add-product', null)"><i class="fas fa-plus"></i> Add Product</button>
+        </div>
+        <div class="dash-products-grid" id="farmerProductsGrid"></div>
+      </section>
+
+      <!-- ADD PRODUCT PAGE -->
+      <section class="page-section" id="page-add-product">
+        <h2 style="font-size:24px;font-weight:800;margin-bottom:24px">Add New Product</h2>
+        <div class="form-card">
+          <form onsubmit="addProduct(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Product Name</label>
+                <input type="text" class="form-input" id="prodName" placeholder="e.g. Fresh Cow Milk" required/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Category</label>
+                <select class="form-select" id="prodCategory">
+                  <option>Diary</option><option>Vegetables</option><option>Fruits</option>
+                  <option>Grains</option><option>Spices</option><option>Organic</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Price (&#8377;)</label>
+                <input type="number" class="form-input" id="prodPrice" placeholder="60" required/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Unit</label>
+                <select class="form-select" id="prodUnit">
+                  <option>per Litre</option><option>per kg</option><option>per piece</option>
+                  <option>per dozen</option><option>per quintal</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Stock Quantity</label>
+                <input type="number" class="form-input" id="prodStock" placeholder="100" required/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Harvest Date</label>
+                <input type="date" class="form-input" id="prodDate"/>
+              </div>
+              <div class="form-group full">
+                <label class="form-label">Description</label>
+                <textarea class="form-textarea" id="prodDesc" placeholder="Describe your product quality, farming method, etc."></textarea>
+              </div>
+              <div class="form-group full">
+                <label class="form-label">Product Image</label>
+                <div class="upload-area" onclick="document.getElementById('prodImg').click()">
+                  <i class="fas fa-cloud-upload-alt"></i>
+                  <p>Click to upload or drag &amp; drop</p>
+                  <p><span>Choose file</span> &mdash; PNG, JPG up to 5MB</p>
+                  <input type="file" id="prodImg" accept="image/*" style="display:none" onchange="previewImage(this)"/>
+                </div>
+                <div id="imgPreview" style="margin-top:12px"></div>
+              </div>
+            </div>
+            <div style="display:flex;gap:12px;margin-top:24px">
+              <button type="submit" class="btn-primary"><i class="fas fa-check"></i> Publish Product</button>
+              <button type="button" class="btn-glass" onclick="showPage('products', null)">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ORDERS PAGE -->
+      <section class="page-section" id="page-orders">
+        <h2 style="font-size:24px;font-weight:800;margin-bottom:24px">Orders Management</h2>
+        <div class="table-card">
+          <div class="table-header">
+            <h3>All Orders</h3>
+            <div class="table-actions">
+              <input type="text" class="search-input" placeholder="Search..." oninput="filterTable(this, 'allOrdersBody')"/>
+              <select class="select-input" onchange="filterByStatus(this, 'allOrdersBody')">
+                <option value="">All Status</option>
+                <option>Pending</option><option>Processing</option><option>Delivered</option><option>Cancelled</option>
+              </select>
+            </div>
+          </div>
+          <table>
+            <thead><tr><th>Order ID</th><th>Customer</th><th>Product</th><th>Qty</th><th>Amount</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+            <tbody id="allOrdersBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ANALYTICS PAGE -->
+      <section class="page-section" id="page-analytics">
+        <h2 style="font-size:24px;font-weight:800;margin-bottom:24px">Analytics</h2>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-card-header"><div class="stat-card-icon" style="background:rgba(34,197,94,0.1);color:var(--primary)"><i class="fas fa-eye"></i></div></div><div class="stat-card-value" id="analyticsViews">0</div><div class="stat-card-label">Product Views</div></div>
+          <div class="stat-card"><div class="stat-card-header"><div class="stat-card-icon" style="background:rgba(59,130,246,0.1);color:var(--accent)"><i class="fas fa-mouse-pointer"></i></div></div><div class="stat-card-value" id="analyticsConversion">0%</div><div class="stat-card-label">Conversion Rate</div></div>
+          <div class="stat-card"><div class="stat-card-header"><div class="stat-card-icon" style="background:rgba(139,92,246,0.1);color:var(--purple)"><i class="fas fa-users"></i></div></div><div class="stat-card-value" id="analyticsRepeat">0</div><div class="stat-card-label">Repeat Customers</div></div>
+          <div class="stat-card"><div class="stat-card-header"><div class="stat-card-icon" style="background:rgba(249,115,22,0.1);color:var(--orange)"><i class="fas fa-chart-bar"></i></div></div><div class="stat-card-value" id="analyticsAvgOrder">&#8377;0</div><div class="stat-card-label">Avg. Order Value</div></div>
+        </div>
+        <div class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-header"><h3>Monthly Revenue</h3></div>
+            <canvas id="revenueChart" style="max-height:120px"></canvas>
+          </div>
+          <div class="chart-card">
+            <div class="chart-header"><h3>Category Breakdown</h3></div>
+            <canvas id="categoryChart" style="max-height:120px"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- CROP DIARY PAGE -->
+      <section class="page-section" id="page-diary">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
+          <h2 style="font-size:24px;font-weight:800">Crop Diary</h2>
+          <button class="btn-primary" onclick="addDiaryEntry()"><i class="fas fa-plus"></i> New Entry</button>
+        </div>
+        <div class="diary-grid" id="diaryGrid"></div>
+      </section>
+
+      <!-- WEATHER PAGE -->
+      <section class="page-section" id="page-weather">
+        <h2 style="font-size:24px;font-weight:800;margin-bottom:24px">Weather Intelligence</h2>
+        <div class="weather-widget" id="weatherWidget">
+          <div class="weather-main">
+            <div class="weather-icon" id="wIcon">&#9203;</div>
+            <div>
+              <div class="weather-temp" id="wTemp">--&deg;C</div>
+              <div class="weather-desc" id="wDesc">Fetching weather...</div>
+              <div class="weather-location"><i class="fas fa-map-marker-alt"></i> <span id="wCity">Locating...</span></div>
+            </div>
+          </div>
+          <div class="weather-details">
+            <div class="weather-detail"><span id="wHumidity">--%</span><small>Humidity</small></div>
+            <div class="weather-detail"><span id="wWind">-- km/h</span><small>Wind</small></div>
+            <div class="weather-detail"><span id="wPressure">-- hPa</span><small>Pressure</small></div>
+            <div class="weather-detail"><span id="wVisibility">-- km</span><small>Visibility</small></div>
+          </div>
+        </div>
+        <div id="forecastCards" style="display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin:24px 0"></div>
+        <div class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-header"><h3>7-Day Temperature Forecast</h3></div>
+            <canvas id="weatherChart" height="80"></canvas>
+          </div>
+          <div class="chart-card">
+            <div class="chart-header"><h3>Crop Advisory</h3></div>
+            <div id="cropAdvisory" style="display:flex;flex-direction:column;gap:12px;margin-top:8px"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- NOTIFICATIONS PAGE -->
+      <section class="page-section" id="page-notifications">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
+          <h2 style="font-size:24px;font-weight:800">Notifications</h2>
+          <button class="btn-glass btn-sm" onclick="clearAllNotifications()"><i class="fas fa-check-double"></i> Mark All Read</button>
+        </div>
+        <div class="notif-list" id="notifList">
+          <div style="text-align:center;padding:60px;color:var(--text3)">
+            <div style="font-size:48px;margin-bottom:12px">&#128276;</div>
+            <p>No notifications yet. They will appear here when you receive orders, payments, or alerts.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROFILE PAGE -->
+      <section class="page-section" id="page-profile">
+        <h2 style="font-size:24px;font-weight:800;margin-bottom:24px">My Profile</h2>
+        <div class="electric-border" style="border-radius:24px">
+        <div class="form-card" style="border:none;border-radius:22px">
+          <div style="display:flex;align-items:center;gap:24px;margin-bottom:32px">
+            <div style="position:relative;display:inline-block">
+              <div id="profileAvatar" style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;color:#fff;overflow:hidden">
+                <img id="profilePhotoImg" src="" alt="" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:50%"/>
+                <span id="profileAvatarInitials"></span>
+              </div>
+              <button onclick="document.getElementById('profilePhotoInput').click()" title="Change Photo" style="position:absolute;bottom:0;right:0;width:26px;height:26px;border-radius:50%;background:var(--primary);border:2px solid var(--surface);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px"><i class="fas fa-camera"></i></button>
+              <input type="file" id="profilePhotoInput" accept="image/*" style="display:none" onchange="handleProfilePhoto(this)"/>
+            </div>
+            <div>
+              <h3 id="profileName" style="font-size:20px;font-weight:700"></h3>
+              <p style="color:var(--text3)">Farmer &bull; E-Kisan</p>
+              <button class="btn-primary btn-sm" style="margin-top:8px" onclick="document.getElementById('profilePhotoInput').click()"><i class="fas fa-camera"></i> Change Photo</button>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group"><label class="form-label">Full Name</label><input type="text" class="form-input" id="profileNameInput"/></div>
+            <div class="form-group"><label class="form-label">Phone</label><input type="tel" class="form-input" id="profilePhoneInput"/></div>
+            <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" id="profileEmailInput"/></div>
+            <div class="form-group"><label class="form-label">Location</label><input type="text" class="form-input" id="profileLocationInput" placeholder="Your village / city"/></div>
+            <div class="form-group full"><label class="form-label">Farm Description</label><textarea class="form-textarea" id="profileFarmDesc" placeholder="Describe your farm..."></textarea></div>
+          </div>
+          <button class="btn-primary" style="margin-top:16px" onclick="saveProfile()"><i class="fas fa-save"></i> Save Changes</button>
+        </div>
+        </div><!-- /electric-border -->
+      </section>
+
+    </div><!-- end dash-content -->
+  </main>
+</div>
+
+<!-- CHATBOT -->
+<div class="chatbot-fab" id="chatbotFab" onclick="toggleChatbot()">
+  <i class="fas fa-robot"></i><span class="chatbot-badge">AI</span>
+</div>
+<div class="chatbot-window" id="chatbotWindow">
+  <div class="chatbot-header">
+    <div class="chatbot-info">
+      <div class="chatbot-avatar"><i class="fas fa-robot"></i></div>
+      <div><strong>Kisan AI</strong><small>Online &bull; Farming Expert</small></div>
+    </div>
+    <button onclick="toggleChatbot()"><i class="fas fa-times"></i></button>
+  </div>
+  <div style="display:flex;gap:6px;padding:8px 16px;background:var(--surface2);border-bottom:1px solid var(--border)">
+    <span style="font-size:12px;color:var(--text3);align-self:center">Lang:</span>
+    <button id="langBtn_en" class="lang-btn active" onclick="setLang('en')">EN</button>
+    <button id="langBtn_hi" class="lang-btn" onclick="setLang('hi')">&#2361;&#2367;&#2306;&#2342;&#2368;</button>
+    <button id="langBtn_mr" class="lang-btn" onclick="setLang('mr')">&#2350;&#2352;&#2366;&#2336;&#2368;</button>
+    <button id="langBtn_auto" class="lang-btn" onclick="setLang('auto')">Auto</button>
+  </div>
+  <div class="chatbot-messages" id="chatMessages">
+    <div class="chat-msg bot">
+      <div class="msg-bubble" id="chatbotWelcome">Namaste! &#128591; How can I help with your farm today?
+        <div class="quick-replies">
+          <button onclick="quickReply('crop suggestions')">&#127807; Crop Tips</button>
+          <button onclick="quickReply('weather advice')">&#9925; Weather</button>
+          <button onclick="quickReply('market trends')">&#128200; Prices</button>
+          <button onclick="quickReply('pest control')">&#128027; Pest Control</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="chatbot-input">
+    <input type="text" id="chatInput" placeholder="Ask about farming..." onkeypress="handleChatKey(event)"/>
+    <button onclick="sendChat()"><i class="fas fa-paper-plane"></i></button>
+  </div>
+</div>
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ORDER VIEW MODAL -->
+<div class="modal-overlay" id="orderViewModal" style="position:fixed;inset:0;background:rgba(0,0,0,0.75);backdrop-filter:blur(8px);z-index:9999;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.3s">
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:28px;width:480px;max-width:95vw;transform:scale(0.9);transition:transform 0.3s" id="orderViewBox">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+      <h3 style="font-size:18px;font-weight:700"><i class="fas fa-eye" style="color:var(--primary)"></i> Order Details</h3>
+      <button onclick="closeOrderModal()" style="background:none;border:none;color:var(--text3);font-size:20px;cursor:pointer"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="orderViewContent"></div>
+  </div>
+</div>
+
+<!-- ORDER EDIT MODAL -->
+<div class="modal-overlay" id="orderEditModal" style="position:fixed;inset:0;background:rgba(0,0,0,0.75);backdrop-filter:blur(8px);z-index:9999;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.3s">
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:28px;width:420px;max-width:95vw;transform:scale(0.9);transition:transform 0.3s" id="orderEditBox">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+      <h3 style="font-size:18px;font-weight:700"><i class="fas fa-edit" style="color:var(--primary)"></i> Update Order Status</h3>
+      <button onclick="closeEditModal()" style="background:none;border:none;color:var(--text3);font-size:20px;cursor:pointer"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="orderEditContent"></div>
+  </div>
+</div>
+
+<script src="api.js"></script>
+<script src="farmer.js"></script>
+<script src="chatbot.js"></script>
+<script>
+// Direct chart render — runs after farmer.js is loaded and DOM is ready
+(function renderChartsNow() {
+  var gc = 'rgba(255,255,255,0.05)', tc = '#a7f3d0';
+  var realOrders = [];
+  try { realOrders = JSON.parse(localStorage.getItem('ekisan_farmer_orders_' + (user ? user.email : '')) || '[]'); } catch(e) {}
+  var orders = (typeof isDemoFarmer !== 'undefined' && isDemoFarmer) ? sampleOrders : realOrders;
+  var now = new Date();
+
+  // ── SALES CHART ──
+  var dayTotals = [0,0,0,0,0,0,0];
+  var weekStart = new Date(now); weekStart.setDate(now.getDate() - ((now.getDay()+6)%7)); weekStart.setHours(0,0,0,0);
+  orders.forEach(function(o) {
+    var d = new Date(o.date); var diff = Math.floor((d - weekStart)/86400000);
+    if (diff >= 0 && diff < 7) dayTotals[diff] += parseFloat((o.amount||'0').replace(/[^\d.]/g,''))||0;
+  });
+  if (typeof isDemoFarmer !== 'undefined' && isDemoFarmer) dayTotals = [4200,5800,3900,7200,6100,8400,5600];
+
+  var sc = document.getElementById('salesChart');
+  if (sc) {
+    if (window.salesChart) { try { window.salesChart.destroy(); } catch(e){} }
+    window.salesChart = new Chart(sc, {
+      type:'line',
+      data:{ labels:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], datasets:[{label:'Sales (\u20b9)',data:dayTotals,borderColor:'#22c55e',backgroundColor:'rgba(34,197,94,0.1)',fill:true,tension:0.4,pointBackgroundColor:'#22c55e',pointRadius:3}] },
+      options:{responsive:false,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:tc,font:{size:9}},grid:{color:gc}},y:{ticks:{color:tc,font:{size:9},callback:function(v){return '\u20b9'+v;}},grid:{color:gc}}}}
+    });
+    sc.style.width = '100%';
+    sc.style.height = '120px';
+  }
+
+  // ── PRODUCT PERFORMANCE ──
+  var prodMap = {};
+  orders.forEach(function(o){ if(o.product) prodMap[o.product]=(prodMap[o.product]||0)+1; });
+  if (Object.keys(prodMap).length === 0 && typeof farmerProducts !== 'undefined') {
+    farmerProducts.forEach(function(p){ prodMap[p.name]=1; });
+  }
+  if (Object.keys(prodMap).length === 0 && typeof isDemoFarmer !== 'undefined' && isDemoFarmer) {
+    prodMap={'Fresh Milk':35,'Desi Ghee':25,'Wheat':20,'Paneer':12,'Others':8};
+  }
+  var pc = document.getElementById('productChart');
+  if (pc) {
+    var pNames = Object.keys(prodMap).sort(function(a,b){return prodMap[b]-prodMap[a];}).slice(0,5);
+    if (pNames.length > 0) {
+      if (window.productChart) { try { window.productChart.destroy(); } catch(e){} }
+      window.productChart = new Chart(pc, {
+        type:'doughnut',
+        data:{labels:pNames,datasets:[{data:pNames.map(function(n){return prodMap[n];}),backgroundColor:['#22c55e','#3b82f6','#8b5cf6','#f97316','#14b8a6'].slice(0,pNames.length),borderWidth:0}]},
+        options:{responsive:false,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:tc,padding:6,font:{size:9}}}},cutout:'65%'}
+      });
+      pc.style.width = '100%';
+      pc.style.height = '120px';
+    }
+  }
+
+  // ── MONTHLY REVENUE ──
+  var monthNames=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var mLabels=[], mData=[];
+  for(var i=5;i>=0;i--){
+    var md=new Date(now.getFullYear(),now.getMonth()-i,1);
+    mLabels.push(monthNames[md.getMonth()]);
+    mData.push(orders.reduce(function(s,o){
+      var od=new Date(o.date);
+      return (od.getFullYear()===md.getFullYear()&&od.getMonth()===md.getMonth()) ? s+(parseFloat((o.amount||'0').replace(/[^\d.]/g,''))||0) : s;
+    },0));
+  }
+  if (typeof isDemoFarmer !== 'undefined' && isDemoFarmer) mData=[18000,22000,19500,28000,31000,24500];
+  var rc = document.getElementById('revenueChart');
+  if (rc) {
+    if (window.revenueChart) { try { window.revenueChart.destroy(); } catch(e){} }
+    window.revenueChart = new Chart(rc, {
+      type:'bar',
+      data:{labels:mLabels,datasets:[{label:'Revenue (\u20b9)',data:mData,backgroundColor:'rgba(34,197,94,0.7)',borderRadius:4}]},
+      options:{responsive:false,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:tc,font:{size:9}},grid:{color:gc}},y:{ticks:{color:tc,font:{size:9},callback:function(v){return '\u20b9'+v;}},grid:{color:gc}}}}
+    });
+    rc.style.width = '100%';
+    rc.style.height = '120px';
+  }
+
+  // ── CATEGORY BREAKDOWN ──
+  var catMap={};
+  if (typeof farmerProducts !== 'undefined') farmerProducts.forEach(function(p){ catMap[p.category]=(catMap[p.category]||0)+1; });
+  orders.forEach(function(o){
+    var fp = (typeof farmerProducts!=='undefined') ? farmerProducts.find(function(p){return p.name===o.product;}) : null;
+    if(fp) catMap[fp.category]=(catMap[fp.category]||0)+1;
+    else if(o.product) catMap['Other']=(catMap['Other']||0)+1;
+  });
+  if(Object.keys(catMap).length===0 && typeof isDemoFarmer!=='undefined' && isDemoFarmer) catMap={Diary:55,Grains:20,Vegetables:15,Organic:10};
+  var cc = document.getElementById('categoryChart');
+  if (cc) {
+    var cNames=Object.keys(catMap);
+    if(cNames.length>0){
+      if(window.categoryChart){try{window.categoryChart.destroy();}catch(e){}}
+      window.categoryChart = new Chart(cc, {
+        type:'pie',
+        data:{labels:cNames,datasets:[{data:cNames.map(function(c){return catMap[c];}),backgroundColor:['#22c55e','#3b82f6','#f97316','#8b5cf6','#14b8a6','#f59e0b'].slice(0,cNames.length),borderWidth:0}]},
+        options:{responsive:false,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:tc,padding:6,font:{size:9}}}}}
+      });
+      cc.style.width = '100%';
+      cc.style.height = '120px';
+    }
+  }
+})();
+</script>
+</body>
+</html>

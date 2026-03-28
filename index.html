@@ -1,0 +1,962 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>E-Kisan &ndash; Smart Agricultural Platform</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>.lang-btn{background:none;border:1px solid var(--border2);color:var(--text3);padding:3px 8px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;transition:var(--transition)}.lang-btn:hover,.lang-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}</style>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  (function(){ emailjs.init({ publicKey: 'ktzhlT28F1MaShXr-' }); })();
+</script>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <div class="nav-logo">
+      <img src="logo.svg" class="logo-img" alt="E-Kisan Logo"/>
+      <span class="logo-text">E-<span class="logo-accent">Kisan</span></span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="nav-link active">Home</a></li>
+      <li><a href="#features" class="nav-link">Features</a></li>
+      <li><a href="#marketplace-preview" class="nav-link">Marketplace</a></li>
+      <li><a href="#" class="nav-link" onclick="showCropPage(event)">Crop Detection</a></li>
+      <li><a href="#" class="nav-link" onclick="showWeatherPage(event)">Weather Detection</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="nav-weather" id="navWeather" title="Live Weather">
+        <span class="weather-icon-nav" id="navWeatherIcon">&#x1F324;&#xFE0F;</span>
+        <div class="weather-info-nav">
+          <span id="navWeatherTemp">--&#x00B0;C</span>
+          <span id="navWeatherCity">Locating...</span>
+        </div>
+      </div>
+      <button class="btn-lang" id="langToggle" onclick="toggleLang()">&#x1F1EE;&#x1F1F3; &#x939;&#x93F;&#x902;&#x926;&#x940;</button>
+      <button class="btn-theme" id="themeToggle" onclick="toggleTheme()"><i class="fas fa-moon"></i></button>
+      <a href="auth.html" class="btn-outline">Login</a>
+      <a href="auth.html?mode=register" class="btn-primary" style="background:#000;box-shadow:none">Get Started</a>
+    </div>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="hero-orb orb1"></div>
+    <div class="hero-orb orb2"></div>
+    <div class="hero-orb orb3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge animate-fade-up">
+      <span class="badge-dot"></span>
+      <span data-en="India's #1 AgriTech Platform" data-hi="&#x092D;&#x093E;&#x0930;&#x0924; &#x0915;&#x093E; #1 &#x0905;&#x0917;&#x094D;&#x0930;&#x0940;&#x091F;&#x0947;&#x0915; &#x092A;&#x094D;&#x0932;&#x0947;&#x091F;&#x092B;&#x093C;&#x0949;&#x0930;&#x094D;&#x092E;">India's #1 AgriTech Platform</span>
+    </div>
+    <h1 class="hero-title animate-fade-up delay-1">
+      <span data-en="From Farm" data-hi="&#x0916;&#x0947;&#x0924; &#x0938;&#x0947;">From Farm</span><br/>
+      <span class="gradient-text" data-en="To Your Table" data-hi="&#x0906;&#x092A;&#x0915;&#x0940; &#x0925;&#x093E;&#x0932;&#x0940; &#x0924;&#x0915;">To Your Table</span>
+    </h1>
+    <p class="hero-subtitle animate-fade-up delay-2"
+       data-en="Farm fresh. Direct to you. No middlemen, just real farmers &amp; real profits."
+       data-hi="&#x0916;&#x0947;&#x0924; &#x0938;&#x0947; &#x0938;&#x0940;&#x0927;&#x0947; &#x0906;&#x092A;&#x0915;&#x0947; &#x0926;&#x0930;&#x0935;&#x093E;&#x091C;&#x0947; &#x0924;&#x0915; &mdash; &#x092C;&#x093F;&#x091A;&#x094C;&#x0932;&#x093F;&#x090F; &#x0928;&#x0939;&#x0940;&#x0902;, &#x0938;&#x093F;&#x0930;&#x094D;&#x092B; &#x0938;&#x091A;&#x094D;&#x091A;&#x0947; &#x0915;&#x093F;&#x0938;&#x093E;&#x0928; &#x0914;&#x0930; &#x0938;&#x091A;&#x094D;&#x091A;&#x093E; &#x092E;&#x0941;&#x0928;&#x093E;&#x092B;&#x093E;&#x0964;">
+      Farm fresh. Direct to you. No middlemen, just real farmers &amp; real profits.
+    </p>
+    <div class="hero-cta animate-fade-up delay-3">
+      <a href="auth.html?mode=register&role=farmer" class="btn-primary btn-lg" style="background:#000;box-shadow:none">
+        <i class="fas fa-seedling"></i>
+        <span data-en="Join as Farmer" data-hi="&#x0915;&#x093F;&#x0938;&#x093E;&#x0928; &#x0915;&#x0947; &#x0930;&#x0942;&#x092A; &#x092E;&#x0947;&#x0902; &#x091C;&#x0941;&#x0921;&#x093C;&#x0947;&#x0902;">Join as Farmer</span>
+      </a>
+      <a href="marketplace.html" class="btn-glass btn-lg" style="background:#000">
+        <i class="fas fa-store"></i>
+        <span data-en="Browse Marketplace" data-hi="&#x092C;&#x093E;&#x091C;&#x093C;&#x093E;&#x0930; &#x0926;&#x0947;&#x0916;&#x0947;&#x0902;">Browse Marketplace</span>
+      </a>
+    </div>
+    <div class="hero-stats animate-fade-up delay-4">
+      <div class="stat-item">
+        <span class="stat-num" data-target="12500">0</span><span>+</span>
+        <span class="stat-label" data-en="Farmers" data-hi="&#x0915;&#x093F;&#x0938;&#x093E;&#x0928;">Farmers</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num" data-target="48000">0</span><span>+</span>
+        <span class="stat-label" data-en="Customers" data-hi="&#x0917;&#x094D;&#x0930;&#x093E;&#x0939;&#x0915;">Customers</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num" data-target="320">0</span><span>+</span>
+        <span class="stat-label" data-en="Cities" data-hi="&#x0936;&#x0939;&#x0930;">Cities</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num" data-target="98">0</span><span>%</span>
+        <span class="stat-label" data-en="Satisfaction" data-hi="&#x0938;&#x0902;&#x0924;&#x0941;&#x0937;&#x094D;&#x091F;&#x093F;">Satisfaction</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual animate-fade-left delay-2">
+    <div class="electric-border" style="border-radius:20px">
+    <div class="dashboard-preview" style="border:none;box-shadow:none;border-radius:18px">
+      <div class="preview-header">
+        <div class="preview-dots">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+        </div>
+        <span class="preview-title">&#x1F4CA; Today's Offers</span>
+      </div>
+      <div class="preview-body">
+        <div class="preview-offer-banner">
+          <span class="offer-fire">&#x1F525;</span>
+          <div>
+            <div style="font-size:13px;font-weight:800;color:#fff">&#x26A1; Flash Sale &mdash; Ends in <span id="heroTimerDisplay">05:30:00</span></div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.7)">Up to 40% OFF on Agri Inputs</div>
+          </div>
+        </div>
+        <div class="preview-offer-cards">
+          <div class="offer-item">
+            <span class="offer-emoji">&#x1F331;</span><div class="offer-details"><div class="offer-name">Hybrid Tomato Seeds</div>
+              <div class="offer-price"><span class="offer-new">&#x20B9;99</span><span class="offer-old">&#x20B9;180</span><span class="offer-pct">45% OFF</span></div>
+            </div>
+          </div>
+          <div class="offer-item">
+            <span class="offer-emoji">&#x1F4E6;</span><div class="offer-details"><div class="offer-name">DAP Fertilizer 50kg</div>
+              <div class="offer-price"><span class="offer-new">&#x20B9;850</span><span class="offer-old">&#x20B9;1350</span><span class="offer-pct">37% OFF</span></div>
+            </div>
+          </div>
+          <div class="offer-item">
+            <span class="offer-emoji">&#x1F95B;</span><div class="offer-details"><div class="offer-name">Fresh A2 Cow Milk</div>
+              <div class="offer-price"><span class="offer-new">&#x20B9;52</span><span class="offer-old">&#x20B9;60</span><span class="offer-pct">13% OFF</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="preview-stats">
+          <div class="p-stat green"><i class="fas fa-bolt"></i><div><span>24 Deals</span><small>Active Now</small></div></div>
+          <div class="p-stat blue"><i class="fas fa-users"></i><div><span>1,240</span><small>Buyers Today</small></div></div>
+        </div>
+        <a href="marketplace.html" style="display:block;margin-top:12px;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;text-align:center;padding:10px 0;border-radius:10px;font-size:13px;font-weight:800;text-decoration:none;letter-spacing:0.3px">
+          <i class="fas fa-bolt" style="margin-right:6px"></i>Shop Now &rarr;
+        </a>
+      </div>
+    </div>
+    </div><!-- /electric-border -->
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+    <span>Scroll to explore</span>
+  </div>
+</section>
+
+<!-- FEATURES SECTION -->
+<section class="features-section" id="features">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-tag" data-en="Why E-Kisan?" data-hi="E-Kisan &#x0915;&#x094D;&#x092F;&#x094B;&#x0902;?">Why E-Kisan?</span>
+      <h2 class="section-title" data-en="Everything You Need to Succeed" data-hi="&#x0938;&#x092B;&#x0932;&#x0924;&#x093E; &#x0915;&#x0947; &#x0932;&#x093F;&#x090F; &#x0938;&#x092C; &#x0915;&#x0941;&#x091B;">Everything You Need to Succeed</h2>
+      <p class="section-sub" data-en="A complete platform built for modern agriculture" data-hi="&#x0906;&#x0927;&#x0941;&#x0928;&#x093F;&#x0915; &#x0916;&#x0947;&#x0924;&#x0940; &#x0915;&#x0947; &#x0932;&#x093F;&#x090F; &#x092C;&#x0928;&#x093E;&#x092F;&#x093E; &#x0938;&#x0902;&#x092A;&#x0942;&#x0930;&#x094D;&#x0923; &#x092E;&#x0902;&#x091A;">A complete platform built for modern agriculture</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card glass animate-on-scroll">
+        <div class="feature-icon green"><i class="fas fa-robot"></i></div>
+        <h3 data-en="AI Assistant" data-hi="AI &#x0938;&#x0939;&#x093E;&#x092F;&#x0915;">AI Assistant</h3>
+        <p data-en="Get crop suggestions, weather advice, and market trends powered by AI." data-hi="AI &#x0926;&#x094D;&#x0935;&#x093E;&#x0930;&#x093E; &#x092B;&#x0938;&#x0932; &#x0938;&#x0941;&#x091D;&#x093E;&#x0935;, &#x092E;&#x094C;&#x0938;&#x092E; &#x091C;&#x093E;&#x0928;&#x0915;&#x093E;&#x0930;&#x0940; &#x0914;&#x0930; &#x092C;&#x093E;&#x091C;&#x093C;&#x093E;&#x0930; &#x0930;&#x0941;&#x091D;&#x093E;&#x0928; &#x092A;&#x093E;&#x090F;&#x0902;&#x0964;">Get crop suggestions, weather advice, and market trends powered by AI.</p>
+        <div class="feature-tag">Smart</div>
+      </div>
+      <div class="feature-card glass animate-on-scroll delay-1">
+        <div class="feature-icon blue"><i class="fas fa-store"></i></div>
+        <h3 data-en="Direct Marketplace" data-hi="&#x0938;&#x0940;&#x0927;&#x093E; &#x092C;&#x093E;&#x091C;&#x093C;&#x093E;&#x0930;">Direct Marketplace</h3>
+        <p data-en="Sell directly to customers. No middlemen. Maximum profit for farmers." data-hi="&#x0938;&#x0940;&#x0927;&#x0947; &#x0917;&#x094D;&#x0930;&#x093E;&#x0939;&#x0915;&#x094B;&#x0902; &#x0915;&#x094B; &#x092C;&#x0947;&#x091A;&#x0947;&#x0902;&#x0964; &#x0915;&#x094B;&#x0908; &#x092C;&#x093F;&#x091A;&#x094C;&#x0932;&#x093F;&#x092F;&#x093E; &#x0928;&#x0939;&#x0940;&#x0902;&#x0964; &#x0915;&#x093F;&#x0938;&#x093E;&#x0928;&#x094B;&#x0902; &#x0915;&#x0947; &#x0932;&#x093F;&#x090F; &#x0905;&#x0927;&#x093F;&#x0915;&#x0924;&#x092E; &#x0932;&#x093E;&#x092D;&#x0964;">Sell directly to customers. No middlemen. Maximum profit for farmers.</p>
+        <div class="feature-tag">Core</div>
+      </div>
+      <div class="feature-card glass animate-on-scroll delay-2">
+        <div class="feature-icon purple"><i class="fas fa-chart-line"></i></div>
+        <h3 data-en="Analytics Dashboard" data-hi="&#x0935;&#x093F;&#x0936;&#x094D;&#x0932;&#x0947;&#x0937;&#x0923; &#x0921;&#x0948;&#x0936;&#x092C;&#x094B;&#x0930;&#x094D;&#x0921;">Analytics Dashboard</h3>
+        <p data-en="Real-time charts, sales performance, and product analytics at a glance." data-hi="&#x0924;&#x0924;&#x094D;&#x0915;&#x093E;&#x0932; &#x091A;&#x093E;&#x0930;&#x094D;&#x091F;, &#x092C;&#x093F;&#x0915;&#x094D;&#x0930;&#x0940; &#x092A;&#x094D;&#x0930;&#x0926;&#x0930;&#x094D;&#x0936;&#x0928; &#x0914;&#x0930; &#x0909;&#x0924;&#x094D;&#x092A;&#x093E;&#x0926; &#x0935;&#x093F;&#x0936;&#x094D;&#x0932;&#x0947;&#x0937;&#x0923;&#x0964;">Real-time charts, sales performance, and product analytics at a glance.</p>
+        <div class="feature-tag">Insights</div>
+      </div>
+      <div class="feature-card glass animate-on-scroll">
+        <div class="feature-icon orange"><i class="fas fa-credit-card"></i></div>
+        <h3 data-en="Secure Payments" data-hi="&#x0938;&#x0941;&#x0930;&#x0915;&#x094D;&#x0937;&#x093F;&#x0924; &#x092D;&#x0941;&#x0917;&#x0924;&#x093E;&#x0928;">Secure Payments</h3>
+        <p data-en="Integrated Razorpay payment gateway with instant settlement for farmers." data-hi="&#x0915;&#x093F;&#x0938;&#x093E;&#x0928;&#x094B;&#x0902; &#x0915;&#x0947; &#x0932;&#x093F;&#x090F; &#x0924;&#x0924;&#x094D;&#x0915;&#x093E;&#x0932; &#x0928;&#x093F;&#x092A;&#x091F;&#x093E;&#x0928; &#x0915;&#x0947; &#x0938;&#x093E;&#x0925; &#x090F;&#x0915;&#x0940;&#x0915;&#x0943;&#x0924; Razorpay &#x092D;&#x0941;&#x0917;&#x0924;&#x093E;&#x0928; &#x0917;&#x0947;&#x091F;&#x0935;&#x0947;&#x0964;">Integrated Razorpay payment gateway with instant settlement for farmers.</p>
+        <div class="feature-tag">Secure</div>
+      </div>
+      <div class="feature-card glass animate-on-scroll delay-1">
+        <div class="feature-icon teal"><i class="fas fa-cloud-sun"></i></div>
+        <h3 data-en="Weather Intelligence" data-hi="&#x092E;&#x094C;&#x0938;&#x092E; &#x091C;&#x093E;&#x0928;&#x0915;&#x093E;&#x0930;&#x0940;">Weather Intelligence</h3>
+        <p data-en="Hyperlocal weather forecasts and crop-specific alerts for better planning." data-hi="&#x092C;&#x0947;&#x0939;&#x0924;&#x0930; &#x092F;&#x094B;&#x091C;&#x0928;&#x093E; &#x0915;&#x0947; &#x0932;&#x093F;&#x090F; &#x0939;&#x093E;&#x0907;&#x092A;&#x0930;&#x0932;&#x094B;&#x0915;&#x0932; &#x092E;&#x094C;&#x0938;&#x092E; &#x092A;&#x0942;&#x0930;&#x094D;&#x0935;&#x093E;&#x0928;&#x0941;&#x092E;&#x093E;&#x0928; &#x0914;&#x0930; &#x092B;&#x0938;&#x0932;-&#x0935;&#x093F;&#x0936;&#x093F;&#x0937;&#x094D;&#x091F; &#x0905;&#x0932;&#x0930;&#x094D;&#x091F;&#x0964;">Hyperlocal weather forecasts and crop-specific alerts for better planning.</p>
+        <div class="feature-tag">Live</div>
+      </div>
+      <div class="feature-card glass animate-on-scroll delay-2">
+        <div class="feature-icon red"><i class="fas fa-shield-alt"></i></div>
+        <h3 data-en="Verified Quality" data-hi="&#x0938;&#x0924;&#x094D;&#x092F;&#x093E;&#x092A;&#x093F;&#x0924; &#x0917;&#x0941;&#x0923;&#x0935;&#x0924;&#x094D;&#x0924;&#x093E;">Verified Quality</h3>
+        <p data-en="All products are quality-checked and farmer profiles are verified by admin." data-hi="&#x0938;&#x092D;&#x0940; &#x0909;&#x0924;&#x094D;&#x092A;&#x093E;&#x0926; &#x0917;&#x0941;&#x0923;&#x0935;&#x0924;&#x094D;&#x0924;&#x093E;-&#x091C;&#x093E;&#x0902;&#x091A;&#x0947; &#x0939;&#x0948;&#x0902; &#x0914;&#x0930; &#x0915;&#x093F;&#x0938;&#x093E;&#x0928; &#x092A;&#x094D;&#x0930;&#x094B;&#x092B;&#x093C;&#x093E;&#x0907;&#x0932; &#x0935;&#x0947;&#x0930;&#x093F;&#x092B;&#x093C;&#x093E;&#x0908;&#x0921; &#x0939;&#x0948;&#x0902;&#x0964;">All products are quality-checked and farmer profiles are verified by admin.</p>
+        <div class="feature-tag">Trusted</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKETPLACE PREVIEW -->
+<section class="marketplace-preview-section" id="marketplace-preview">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-tag">Fresh From Farm</span>
+      <h2 class="section-title" data-en="Today's Top Products" data-hi="&#x0906;&#x091C; &#x0915;&#x0947; &#x0936;&#x0940;&#x0930;&#x094D;&#x0937; &#x0909;&#x0924;&#x094D;&#x092A;&#x093E;&#x0926;">Today's Top Products</h2>
+    </div>
+    <div class="products-grid" id="landingProducts"></div>
+    <div class="text-center mt-40">
+      <a href="marketplace.html" class="btn-primary btn-lg" style="background:#000;box-shadow:none">
+        <i class="fas fa-arrow-right"></i>
+        <span data-en="View All Products" data-hi="&#x0938;&#x092D;&#x0940; &#x0909;&#x0924;&#x094D;&#x092A;&#x093E;&#x0926; &#x0926;&#x0947;&#x0916;&#x0947;&#x0902;">View All Products</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-tag">Process</span>
+      <h2 class="section-title" data-en="How E-Kisan Works" data-hi="E-Kisan &#x0915;&#x0948;&#x0938;&#x0947; &#x0915;&#x093E;&#x092E; &#x0915;&#x0930;&#x0924;&#x093E; &#x0939;&#x0948;">How E-Kisan Works</h2>
+    </div>
+    <div class="steps-container">
+      <div class="step animate-on-scroll">
+        <div class="step-num">01</div>
+        <div class="step-icon"><i class="fas fa-user-plus"></i></div>
+        <h3 data-en="Register &amp; Verify" data-hi="&#x092A;&#x0902;&#x091C;&#x0940;&#x0915;&#x0930;&#x0923; &#x0915;&#x0930;&#x0947;&#x0902; &#x0914;&#x0930; &#x0938;&#x0924;&#x094D;&#x092F;&#x093E;&#x092A;&#x093F;&#x0924; &#x0915;&#x0930;&#x0947;&#x0902;">Register &amp; Verify</h3>
+        <p data-en="Sign up as a farmer or customer. Get verified in minutes." data-hi="&#x0915;&#x093F;&#x0938;&#x093E;&#x0928; &#x092F;&#x093E; &#x0917;&#x094D;&#x0930;&#x093E;&#x0939;&#x0915; &#x0915;&#x0947; &#x0930;&#x0942;&#x092A; &#x092E;&#x0947;&#x0902; &#x0938;&#x093E;&#x0907;&#x0928; &#x0905;&#x092A; &#x0915;&#x0930;&#x0947;&#x0902;&#x0964; &#x092E;&#x093F;&#x0928;&#x091F;&#x094B;&#x0902; &#x092E;&#x0947;&#x0902; &#x0938;&#x0924;&#x094D;&#x092F;&#x093E;&#x092A;&#x093F;&#x0924; &#x0939;&#x094B;&#x0902;&#x0964;">Sign up as a farmer or customer. Get verified in minutes.</p>
+      </div>
+      <div class="step-arrow"><i class="fas fa-chevron-right"></i></div>
+      <div class="step animate-on-scroll delay-1">
+        <div class="step-num">02</div>
+        <div class="step-icon"><i class="fas fa-box-open"></i></div>
+        <h3 data-en="List or Browse" data-hi="&#x0938;&#x0942;&#x091A;&#x0940;&#x092C;&#x0926;&#x094D;&#x0927; &#x0915;&#x0930;&#x0947;&#x0902; &#x092F;&#x093E; &#x0916;&#x094B;&#x091C;&#x0947;&#x0902;">List or Browse</h3>
+        <p data-en="Farmers list products. Customers browse fresh produce." data-hi="&#x0915;&#x093F;&#x0938;&#x093E;&#x0928; &#x0909;&#x0924;&#x094D;&#x092A;&#x093E;&#x0926; &#x0938;&#x0942;&#x091A;&#x0940;&#x092C;&#x0926;&#x094D;&#x0927; &#x0915;&#x0930;&#x0924;&#x0947; &#x0939;&#x0948;&#x0902;&#x0964; &#x0917;&#x094D;&#x0930;&#x093E;&#x0939;&#x0915; &#x0924;&#x093E;&#x091C;&#x093C;&#x093E; &#x0909;&#x0924;&#x094D;&#x092A;&#x093E;&#x0926; &#x0926;&#x0947;&#x0916;&#x0924;&#x0947; &#x0939;&#x0948;&#x0902;&#x0964;">Farmers list products. Customers browse fresh produce.</p>
+      </div>
+      <div class="step-arrow"><i class="fas fa-chevron-right"></i></div>
+      <div class="step animate-on-scroll delay-2">
+        <div class="step-num">03</div>
+        <div class="step-icon"><i class="fas fa-handshake"></i></div>
+        <h3 data-en="Connect &amp; Trade" data-hi="&#x091C;&#x0941;&#x0921;&#x093C;&#x0947;&#x0902; &#x0914;&#x0930; &#x0935;&#x094D;&#x092F;&#x093E;&#x092A;&#x093E;&#x0930; &#x0915;&#x0930;&#x0947;&#x0902;">Connect &amp; Trade</h3>
+        <p data-en="Direct transactions. No middlemen. Fair prices for all." data-hi="&#x0938;&#x0940;&#x0927;&#x0947; &#x0932;&#x0947;&#x0928;&#x0926;&#x0947;&#x0928;&#x0964; &#x0915;&#x094B;&#x0908; &#x092C;&#x093F;&#x091A;&#x094C;&#x0932;&#x093F;&#x092F;&#x093E; &#x0928;&#x0939;&#x0940;&#x0902;&#x0964; &#x0938;&#x092D;&#x0940; &#x0915;&#x0947; &#x0932;&#x093F;&#x090F; &#x0909;&#x091A;&#x093F;&#x0924; &#x092E;&#x0942;&#x0932;&#x094D;&#x092F;&#x0964;">Direct transactions. No middlemen. Fair prices for all.</p>
+      </div>
+      <div class="step-arrow"><i class="fas fa-chevron-right"></i></div>
+      <div class="step animate-on-scroll delay-3">
+        <div class="step-num">04</div>
+        <div class="step-icon"><i class="fas fa-truck"></i></div>
+        <h3 data-en="Deliver &amp; Grow" data-hi="&#x0921;&#x093F;&#x0932;&#x093F;&#x0935;&#x0930; &#x0915;&#x0930;&#x0947;&#x0902; &#x0914;&#x0930; &#x092C;&#x0922;&#x093C;&#x0947;&#x0902;">Deliver &amp; Grow</h3>
+        <p data-en="Track orders, get paid instantly, and grow your business." data-hi="&#x0911;&#x0930;&#x094D;&#x0921;&#x0930; &#x091F;&#x094D;&#x0930;&#x0948;&#x0915; &#x0915;&#x0930;&#x0947;&#x0902;, &#x0924;&#x0941;&#x0930;&#x0902;&#x0924; &#x092D;&#x0941;&#x0917;&#x0924;&#x093E;&#x0928; &#x092A;&#x093E;&#x090F;&#x0902; &#x0914;&#x0930; &#x0905;&#x092A;&#x0928;&#x093E; &#x0935;&#x094D;&#x092F;&#x0935;&#x0938;&#x093E;&#x092F; &#x092C;&#x0922;&#x093C;&#x093E;&#x090F;&#x0902;&#x0964;">Track orders, get paid instantly, and grow your business.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="about-section" id="about">
+  <div class="section-container">
+    <div class="about-grid">
+      <div class="about-content animate-on-scroll">
+        <span class="section-tag">About Us</span>
+        <h2 class="section-title" data-en="Transforming Indian Agriculture" data-hi="&#x092D;&#x093E;&#x0930;&#x0924;&#x0940;&#x092F; &#x0915;&#x0943;&#x0937;&#x093F; &#x0915;&#x093E; &#x0915;&#x093E;&#x092F;&#x093E;&#x0915;&#x0932;&#x094D;&#x092A;">Transforming Indian Agriculture</h2>
+        <p data-en="E-Kisan was born from a simple idea: farmers deserve better. With over 70% of India's population dependent on agriculture, we built a platform that gives farmers the tools, technology, and market access they need to thrive."
+           data-hi="E-Kisan &#x090F;&#x0915; &#x0938;&#x0930;&#x0932; &#x0935;&#x093F;&#x091A;&#x093E;&#x0930; &#x0938;&#x0947; &#x091C;&#x0928;&#x094D;&#x092E;&#x093E;: &#x0915;&#x093F;&#x0938;&#x093E;&#x0928; &#x092C;&#x0947;&#x0939;&#x0924;&#x0930; &#x0915;&#x0947; &#x0939;&#x0915;&#x0926;&#x093E;&#x0930; &#x0939;&#x0948;&#x0902;&#x0964;">
+          E-Kisan was born from a simple idea: farmers deserve better. With over 70% of India's population dependent on agriculture, we built a platform that gives farmers the tools, technology, and market access they need to thrive.
+        </p>
+        <div class="about-highlights">
+          <div class="highlight"><i class="fas fa-check-circle"></i><span data-en="Zero commission on first 3 months" data-hi="&#x092A;&#x0939;&#x0932;&#x0947; 3 &#x092E;&#x0939;&#x0940;&#x0928;&#x094B;&#x0902; &#x092E;&#x0947;&#x0902; &#x0936;&#x0942;&#x0928;&#x094D;&#x092F; &#x0915;&#x092E;&#x0940;&#x0936;&#x0928;">Zero commission on first 3 months</span></div>
+          <div class="highlight"><i class="fas fa-check-circle"></i><span data-en="24/7 AI-powered support" data-hi="24/7 AI-&#x0938;&#x0902;&#x091A;&#x093E;&#x0932;&#x093F;&#x0924; &#x0938;&#x0939;&#x093E;&#x092F;&#x0924;&#x093E;">24/7 AI-powered support</span></div>
+          <div class="highlight"><i class="fas fa-check-circle"></i><span data-en="Instant payment settlement" data-hi="&#x0924;&#x0924;&#x094D;&#x0915;&#x093E;&#x0932; &#x092D;&#x0941;&#x0917;&#x0924;&#x093E;&#x0928; &#x0928;&#x093F;&#x092A;&#x091F;&#x093E;&#x0928;">Instant payment settlement</span></div>
+          <div class="highlight"><i class="fas fa-check-circle"></i><span data-en="Verified quality products" data-hi="&#x0938;&#x0924;&#x094D;&#x092F;&#x093E;&#x092A;&#x093F;&#x0924; &#x0917;&#x0941;&#x0923;&#x0935;&#x0924;&#x094D;&#x0924;&#x093E; &#x0909;&#x0924;&#x094D;&#x092A;&#x093E;&#x0926;">Verified quality products</span></div>
+        </div>
+        <a href="auth.html?mode=register" class="btn-primary" style="background:#000;box-shadow:none">
+          <span data-en="Join E-Kisan" data-hi="E-Kisan &#x0938;&#x0947; &#x091C;&#x0941;&#x0921;&#x093C;&#x0947;&#x0902;">Join E-Kisan</span>
+        </a>
+      </div>
+      <div class="about-visual animate-on-scroll delay-2">
+        <div class="about-card glass">
+          <div class="about-metric">
+            <span class="metric-val">&#x20B9;2.4Cr+</span>
+            <span class="metric-label" data-en="Farmer Earnings" data-hi="&#x0915;&#x093F;&#x0938;&#x093E;&#x0928; &#x0906;&#x092F;">Farmer Earnings</span>
+          </div>
+          <div class="about-metric">
+            <span class="metric-val">15K+</span>
+            <span class="metric-label" data-en="Products Listed" data-hi="&#x0909;&#x0924;&#x094D;&#x092A;&#x093E;&#x0926; &#x0938;&#x0942;&#x091A;&#x0940;&#x092C;&#x0926;&#x094D;&#x0927;">Products Listed</span>
+          </div>
+          <div class="about-metric">
+            <span class="metric-val">99.9%</span>
+            <span class="metric-label" data-en="Uptime" data-hi="&#x0905;&#x092A;&#x091F;&#x093E;&#x0907;&#x092E;">Uptime</span>
+          </div>
+        </div>
+        <div class="floating-badge badge-top">
+          <i class="fas fa-award"></i>
+          <span>Best AgriTech 2024</span>
+        </div>
+        <div class="floating-badge badge-bottom">
+          <i class="fas fa-leaf"></i>
+          <span>100% Organic Verified</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="testimonials">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-tag">Testimonials</span>
+      <h2 class="section-title" data-en="What Our Users Say" data-hi="&#x0939;&#x092E;&#x093E;&#x0930;&#x0947; &#x0909;&#x092A;&#x092F;&#x094B;&#x0917;&#x0915;&#x0930;&#x094D;&#x0924;&#x093E; &#x0915;&#x094D;&#x092F;&#x093E; &#x0915;&#x0939;&#x0924;&#x0947; &#x0939;&#x0948;&#x0902;">What Our Users Say</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card glass animate-on-scroll">
+        <div class="stars">&#x2605;&#x2605;&#x2605;&#x2605;&#x2605;</div>
+        <p data-en='"E-Kisan doubled my income in just 3 months. I now sell directly to 200+ customers without any middleman."'
+           data-hi='"E-Kisan &#x0928;&#x0947; &#x092E;&#x0947;&#x0930;&#x0940; &#x0906;&#x092F; 3 &#x092E;&#x0939;&#x0940;&#x0928;&#x094B;&#x0902; &#x092E;&#x0947;&#x0902; &#x0926;&#x094B;&#x0917;&#x0941;&#x0928;&#x0940; &#x0915;&#x0930; &#x0926;&#x0940;&#x0964;"'>"E-Kisan doubled my income in just 3 months. I now sell directly to 200+ customers without any middleman."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">RS</div>
+          <div><strong>Ramesh Singh</strong><small>Diary Farmer, Punjab</small></div>
+        </div>
+      </div>
+      <div class="testimonial-card glass animate-on-scroll delay-1">
+        <div class="stars">&#x2605;&#x2605;&#x2605;&#x2605;&#x2605;</div>
+        <p data-en='"Fresh organic vegetables delivered to my door. The quality is unmatched and prices are 30% lower than supermarkets."'
+           data-hi='"&#x0924;&#x093E;&#x091C;&#x093C;&#x0940; &#x091C;&#x0948;&#x0935;&#x093F;&#x0915; &#x0938;&#x092C;&#x094D;&#x091C;&#x093C;&#x093F;&#x092F;&#x093E;&#x0902; &#x0918;&#x0930; &#x092A;&#x0939;&#x0941;&#x0902;&#x091A;&#x093E;&#x0908; &#x0917;&#x0908;&#x0902;&#x0964; &#x0917;&#x0941;&#x0923;&#x0935;&#x0924;&#x094D;&#x0924;&#x093E; &#x0905;&#x0928;&#x0941;&#x092A;&#x092E; &#x0939;&#x0948;&#x0964;"'>"Fresh organic vegetables delivered to my door. The quality is unmatched and prices are 30% lower than supermarkets."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">PK</div>
+          <div><strong>Priya Kapoor</strong><small>Customer, Delhi</small></div>
+        </div>
+      </div>
+      <div class="testimonial-card glass animate-on-scroll delay-2">
+        <div class="stars">&#x2605;&#x2605;&#x2605;&#x2605;&#x2605;</div>
+        <p data-en='"The AI chatbot helped me understand which crops to grow this season. My yield increased by 40%."'
+           data-hi='"AI &#x091A;&#x0948;&#x091F;&#x092C;&#x0949;&#x091F; &#x0928;&#x0947; &#x092E;&#x0941;&#x091D;&#x0947; &#x0938;&#x092E;&#x091D;&#x093E;&#x092F;&#x093E; &#x0915;&#x093F; &#x0907;&#x0938; &#x092E;&#x094C;&#x0938;&#x092E; &#x092E;&#x0947;&#x0902; &#x0915;&#x094C;&#x0928; &#x0938;&#x0940; &#x092B;&#x0938;&#x0932; &#x0909;&#x0917;&#x093E;&#x090F;&#x0902;&#x0964;"'>"The AI chatbot helped me understand which crops to grow this season. My yield increased by 40%."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">MK</div>
+          <div><strong>Mohan Kumar</strong><small>Crop Farmer, Maharashtra</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="cta-section">
+  <div class="cta-bg">
+    <div class="hero-orb orb1"></div>
+    <div class="hero-orb orb2"></div>
+  </div>
+  <div class="cta-content">
+    <h2 data-en="Ready to Transform Agriculture?" data-hi="&#x0915;&#x0943;&#x0937;&#x093F; &#x0915;&#x094B; &#x092C;&#x0926;&#x0932;&#x0928;&#x0947; &#x0915;&#x0947; &#x0932;&#x093F;&#x090F; &#x0924;&#x0948;&#x092F;&#x093E;&#x0930; &#x0939;&#x0948;&#x0902;?">Ready to Transform Agriculture?</h2>
+    <p data-en="Join thousands of farmers and customers already on E-Kisan." data-hi="E-Kisan &#x092A;&#x0930; &#x092A;&#x0939;&#x0932;&#x0947; &#x0938;&#x0947; &#x092E;&#x094C;&#x091C;&#x0942;&#x0926; &#x0939;&#x091C;&#x093C;&#x093E;&#x0930;&#x094B;&#x0902; &#x0915;&#x093F;&#x0938;&#x093E;&#x0928;&#x094B;&#x0902; &#x0914;&#x0930; &#x0917;&#x094D;&#x0930;&#x093E;&#x0939;&#x0915;&#x094B;&#x0902; &#x0938;&#x0947; &#x091C;&#x0941;&#x0921;&#x093C;&#x0947;&#x0902;&#x0964;">Join thousands of farmers and customers already on E-Kisan.</p>
+    <div class="cta-buttons">
+      <a href="auth.html?mode=register&role=farmer" class="btn-primary btn-lg" style="background:#000;box-shadow:none">
+        <i class="fas fa-seedling"></i>
+        <span data-en="Start as Farmer" data-hi="&#x0915;&#x093F;&#x0938;&#x093E;&#x0928; &#x0915;&#x0947; &#x0930;&#x0942;&#x092A; &#x092E;&#x0947;&#x0902; &#x0936;&#x0941;&#x0930;&#x0942; &#x0915;&#x0930;&#x0947;&#x0902;">Start as Farmer</span>
+      </a>
+      <a href="auth.html?mode=register&role=customer" class="btn-glass btn-lg" style="background:#000">
+        <i class="fas fa-shopping-bag"></i>
+        <span data-en="Shop as Customer" data-hi="&#x0917;&#x094D;&#x0930;&#x093E;&#x0939;&#x0915; &#x0915;&#x0947; &#x0930;&#x0942;&#x092A; &#x092E;&#x0947;&#x0902; &#x0916;&#x0930;&#x0940;&#x0926;&#x093E;&#x0930;&#x0940; &#x0915;&#x0930;&#x0947;&#x0902;">Shop as Customer</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FLASH SALE BANNER -->
+<section class="flash-sale-section">
+  <div class="section-container" style="padding-top:40px;padding-bottom:40px">
+    <div class="flash-sale-banner">
+      <div class="flash-sale-left">
+        <span class="flash-tag">&#x26A1; Flash Sale</span>
+        <h2 data-en="Up to 40% OFF on Agri Inputs!" data-hi="&#x0915;&#x0943;&#x0937;&#x093F; &#x0938;&#x093E;&#x092E;&#x0917;&#x094D;&#x0930;&#x0940; &#x092A;&#x0930; 40% &#x0924;&#x0915; &#x091B;&#x0942;&#x091F;!">Up to 40% OFF on Agri Inputs!</h2>
+        <p data-en="Seeds, Fertilizers &amp; Pesticides &mdash; Limited time offer" data-hi="&#x092C;&#x0940;&#x091C;, &#x0909;&#x0930;&#x094D;&#x0935;&#x0930;&#x0915; &#x0914;&#x0930; &#x0915;&#x0940;&#x091F;&#x0928;&#x093E;&#x0936;&#x0915; &mdash; &#x0938;&#x0940;&#x092E;&#x093F;&#x0924; &#x0938;&#x092E;&#x092F; &#x0915;&#x093E; &#x0911;&#x092B;&#x0930;">Seeds, Fertilizers &amp; Pesticides &mdash; Limited time offer</p>
+        <div class="flash-timer" id="flashTimer">
+          <div class="timer-block"><span id="timerH">05</span><small>Hrs</small></div>
+          <span class="timer-sep">:</span>
+          <div class="timer-block"><span id="timerM">30</span><small>Min</small></div>
+          <span class="timer-sep">:</span>
+          <div class="timer-block"><span id="timerS">00</span><small>Sec</small></div>
+        </div>
+      </div>
+      <div class="flash-sale-right">
+        <a href="marketplace.html" class="btn-primary btn-lg">
+          <i class="fas fa-bolt"></i>
+          <span data-en="Shop Now" data-hi="&#x0905;&#x092D;&#x0940; &#x0916;&#x0930;&#x0940;&#x0926;&#x0947;&#x0902;">Shop Now</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AGRI INPUTS SECTION -->
+<section class="agri-inputs-section" id="agri-inputs">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-tag" data-en="Agri Inputs" data-hi="&#x0915;&#x0943;&#x0937;&#x093F; &#x0938;&#x093E;&#x092E;&#x0917;&#x094D;&#x0930;&#x0940;">Agri Inputs</span>
+      <h2 class="section-title" data-en="Everything Your Farm Needs" data-hi="&#x0906;&#x092A;&#x0915;&#x0947; &#x0916;&#x0947;&#x0924; &#x0915;&#x094B; &#x091C;&#x094B; &#x0915;&#x0941;&#x091B; &#x091A;&#x093E;&#x0939;&#x093F;&#x090F;">Everything Your Farm Needs</h2>
+      <p class="section-sub" data-en="Quality seeds, fertilizers, pesticides and equipment at farm-gate prices" data-hi="&#x0916;&#x0947;&#x0924; &#x0915;&#x0947; &#x0926;&#x093E;&#x092E;&#x094B;&#x0902; &#x092A;&#x0930; &#x0917;&#x0941;&#x0923;&#x0935;&#x0924;&#x094D;&#x0924;&#x093E;&#x092A;&#x0942;&#x0930;&#x094D;&#x0923; &#x092C;&#x0940;&#x091C;, &#x0909;&#x0930;&#x094D;&#x0935;&#x0930;&#x0915;, &#x0915;&#x0940;&#x091F;&#x0928;&#x093E;&#x0936;&#x0915; &#x0914;&#x0930; &#x0909;&#x092A;&#x0915;&#x0930;&#x0923;">Quality seeds, fertilizers, pesticides and equipment at farm-gate prices</p>
+    </div>
+    <div class="agri-inputs-grid">
+      <a href="marketplace.html" class="agri-input-card animate-on-scroll">
+        <div class="agri-input-icon" style="background:rgba(34,197,94,0.15)">&#x1F331;</div>
+        <h3 data-en="Seeds" data-hi="&#x092C;&#x0940;&#x091C;">Seeds</h3>
+        <p data-en="Hybrid &amp; certified seeds for all crops" data-hi="&#x0938;&#x092D;&#x0940; &#x092B;&#x0938;&#x0932;&#x094B;&#x0902; &#x0915;&#x0947; &#x0932;&#x093F;&#x090F; &#x0939;&#x093E;&#x0907;&#x092C;&#x094D;&#x0930;&#x093F;&#x0921; &#x0914;&#x0930; &#x092A;&#x094D;&#x0930;&#x092E;&#x093E;&#x0923;&#x093F;&#x0924; &#x092C;&#x0940;&#x091C;">Hybrid &amp; certified seeds for all crops</p>
+        <span class="agri-input-count">200+ varieties</span>
+      </a>
+      <a href="marketplace.html" class="agri-input-card animate-on-scroll delay-1">
+        <div class="agri-input-icon" style="background:rgba(34,197,94,0.15)">&#x1F4E6;</div>
+        <h3 data-en="Fertilizers" data-hi="&#x0909;&#x0930;&#x094D;&#x0935;&#x0930;&#x0915;">Fertilizers</h3>
+        <p data-en="NPK, organic &amp; bio-fertilizers for better yield" data-hi="&#x092C;&#x0947;&#x0939;&#x0924;&#x0930; &#x0909;&#x092A;&#x091C; &#x0915;&#x0947; &#x0932;&#x093F;&#x090F; NPK, &#x091C;&#x0948;&#x0935;&#x093F;&#x0915; &#x0914;&#x0930; &#x091C;&#x0948;&#x0935;-&#x0909;&#x0930;&#x094D;&#x0935;&#x0930;&#x0915;">NPK, organic &amp; bio-fertilizers for better yield</p>
+        <span class="agri-input-count">150+ products</span>
+      </a>
+      <a href="marketplace.html" class="agri-input-card animate-on-scroll delay-2">
+        <div class="agri-input-icon" style="background:rgba(239,68,68,0.15)">&#x1F49A;</div>
+        <h3 data-en="Pesticides" data-hi="&#x0915;&#x0940;&#x091F;&#x0928;&#x093E;&#x0936;&#x0915;">Pesticides</h3>
+        <p data-en="Effective crop protection solutions" data-hi="&#x092A;&#x094D;&#x0930;&#x092D;&#x093E;&#x0935;&#x0940; &#x092B;&#x0938;&#x0932; &#x0938;&#x0941;&#x0930;&#x0915;&#x094D;&#x0937;&#x093E; &#x0938;&#x092E;&#x093E;&#x0927;&#x093E;&#x0928;">Effective crop protection solutions</p>
+        <span class="agri-input-count">100+ products</span>
+      </a>
+      <a href="marketplace.html" class="agri-input-card animate-on-scroll delay-1">
+        <div class="agri-input-icon" style="background:rgba(34,197,94,0.15)">&#x1F33F;</div>
+        <h3 data-en="Bio Inputs" data-hi="&#x091C;&#x0948;&#x0935; &#x0938;&#x093E;&#x092E;&#x0917;&#x094D;&#x0930;&#x0940;">Bio Inputs</h3>
+        <p data-en="Natural &amp; organic farming solutions" data-hi="&#x092A;&#x094D;&#x0930;&#x093E;&#x0915;&#x0943;&#x0924;&#x093F;&#x0915; &#x0914;&#x0930; &#x091C;&#x0948;&#x0935;&#x093F;&#x0915; &#x0916;&#x0947;&#x0924;&#x0940; &#x0938;&#x092E;&#x093E;&#x0927;&#x093E;&#x0928;">Natural &amp; organic farming solutions</p>
+        <span class="agri-input-count">80+ products</span>
+      </a>
+      <a href="marketplace.html" class="agri-input-card animate-on-scroll delay-2">
+        <div class="agri-input-icon" style="background:rgba(34,197,94,0.15)">&#x1F69C;</div>
+        <h3 data-en="Farm Equipment" data-hi="&#x0916;&#x0947;&#x0924; &#x0909;&#x092A;&#x0915;&#x0930;&#x0923;">Farm Equipment</h3>
+        <p data-en="Tools, sprayers &amp; irrigation equipment" data-hi="&#x0914;&#x091C;&#x093C;&#x093E;&#x0930;, &#x0938;&#x094D;&#x092A;&#x094D;&#x0930;&#x0947;&#x092F;&#x0930; &#x0914;&#x0930; &#x0938;&#x093F;&#x0902;&#x091A;&#x093E;&#x0908; &#x0909;&#x092A;&#x0915;&#x0930;&#x0923;">Tools, sprayers &amp; irrigation equipment</p>
+        <span class="agri-input-count">60+ items</span>
+      </a>
+      <a href="marketplace.html" class="agri-input-card animate-on-scroll delay-3">
+        <div class="agri-input-icon" style="background:rgba(34,197,94,0.15)">&#x1F4A7;</div>
+        <h3 data-en="Irrigation" data-hi="&#x0938;&#x093F;&#x0902;&#x091A;&#x093E;&#x0908;">Irrigation</h3>
+        <p data-en="Drip, sprinkler &amp; water management" data-hi="&#x0921;&#x094D;&#x0930;&#x093F;&#x092A;, &#x0938;&#x094D;&#x092A;&#x094D;&#x0930;&#x093F;&#x0902;&#x0915;&#x0932;&#x0930; &#x0914;&#x0930; &#x091C;&#x0932; &#x092A;&#x094D;&#x0930;&#x092C;&#x0902;&#x0927;&#x0928;">Drip, sprinkler &amp; water management</p>
+        <span class="agri-input-count">40+ solutions</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CROP-WISE BROWSE -->
+<section class="crop-browse-section">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-tag" data-en="Shop by Crop" data-hi="&#x092B;&#x0938;&#x0932; &#x0915;&#x0947; &#x0905;&#x0928;&#x0941;&#x0938;&#x093E;&#x0930; &#x0916;&#x0930;&#x0940;&#x0926;&#x0947;&#x0902;">Shop by Crop</span>
+      <h2 class="section-title" data-en="Find Products for Your Crop" data-hi="&#x0905;&#x092A;&#x0928;&#x0940; &#x092B;&#x0938;&#x0932; &#x0915;&#x0947; &#x0932;&#x093F;&#x090F; &#x0909;&#x0924;&#x094D;&#x092A;&#x093E;&#x0926; &#x0916;&#x094B;&#x091C;&#x0947;&#x0902;">Find Products for Your Crop</h2>
+    </div>
+    <div class="crop-grid">
+      <a href="marketplace.html" class="crop-card animate-on-scroll"><span class="crop-emoji">&#x1F33E;</span><span>Wheat</span></a>
+      <a href="marketplace.html" class="crop-card animate-on-scroll delay-1"><span class="crop-emoji">&#x1F35A;</span><span>Rice</span></a>
+      <a href="marketplace.html" class="crop-card animate-on-scroll delay-2"><span class="crop-emoji">&#x1F33D;</span><span>Maize</span></a>
+      <a href="marketplace.html" class="crop-card animate-on-scroll"><span class="crop-emoji">&#x1F345;</span><span>Tomato</span></a>
+      <a href="marketplace.html" class="crop-card animate-on-scroll delay-1"><span class="crop-emoji">&#x1F9C5;</span><span>Onion</span></a>
+      <a href="marketplace.html" class="crop-card animate-on-scroll delay-2"><span class="crop-emoji">&#x1F954;</span><span>Potato</span></a>
+      <a href="marketplace.html" class="crop-card animate-on-scroll"><span class="crop-emoji">&#x1F3F5;&#xFE0F;</span><span>Cotton</span></a>
+      <a href="marketplace.html" class="crop-card animate-on-scroll delay-1"><span class="crop-emoji">&#x1FAD8;</span><span>Soybean</span></a>
+      <a href="marketplace.html" class="crop-card animate-on-scroll delay-2"><span class="crop-emoji">&#x1F96D;</span><span>Mango</span></a>
+      <a href="marketplace.html" class="crop-card animate-on-scroll"><span class="crop-emoji">&#x1F347;</span><span>Grapes</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- TRUSTED BRANDS -->
+<section class="brands-section">
+  <div class="section-container" style="padding-top:60px;padding-bottom:60px">
+    <div class="section-header" style="margin-bottom:40px">
+      <span class="section-tag" data-en="Trusted Brands" data-hi="&#x0935;&#x093F;&#x0936;&#x094D;&#x0935;&#x0938;&#x0928;&#x0940;&#x092F; &#x092C;&#x094D;&#x0930;&#x093E;&#x0902;&#x0921;">Trusted Brands</span>
+      <h2 class="section-title" data-en="Our Agri Brand Partners" data-hi="&#x0939;&#x092E;&#x093E;&#x0930;&#x0947; &#x0915;&#x0943;&#x0937;&#x093F; &#x092C;&#x094D;&#x0930;&#x093E;&#x0902;&#x0921; &#x0938;&#x093E;&#x0925;&#x0940;">Our Agri Brand Partners</h2>
+    </div>
+    <div class="brands-marquee-wrap">
+      <div class="brands-marquee-track">
+        <div class="brand-logo">&#x1F331; Mahyco</div>
+        <div class="brand-logo">&#x1F4E6; IFFCO</div>
+        <div class="brand-logo">&#x1F33F; Syngenta</div>
+        <div class="brand-logo">&#x1F49A; Bayer</div>
+        <div class="brand-logo">&#x1F9EA; UPL</div>
+        <div class="brand-logo">&#x1F4A7; Jain Irrigation</div>
+        <div class="brand-logo">&#x1F69C; Mahindra</div>
+        <div class="brand-logo">&#x1F33D; Pioneer</div>
+        <!-- duplicate for seamless loop -->
+        <div class="brand-logo">&#x1F331; Mahyco</div>
+        <div class="brand-logo">&#x1F4E6; IFFCO</div>
+        <div class="brand-logo">&#x1F33F; Syngenta</div>
+        <div class="brand-logo">&#x1F49A; Bayer</div>
+        <div class="brand-logo">&#x1F9EA; UPL</div>
+        <div class="brand-logo">&#x1F4A7; Jain Irrigation</div>
+        <div class="brand-logo">&#x1F69C; Mahindra</div>
+        <div class="brand-logo">&#x1F33D; Pioneer</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERT CROP ADVISORY -->
+<section class="advisory-section" id="advisory">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-tag" data-en="Expert Advisory" data-hi="&#x0935;&#x093F;&#x0936;&#x0947;&#x0937;&#x091C;&#x094D;&#x091E; &#x0938;&#x0932;&#x093E;&#x0939;">Expert Advisory</span>
+      <h2 class="section-title" data-en="Crop Advisory &amp; Expert Tips" data-hi="&#x092B;&#x0938;&#x0932; &#x0938;&#x0932;&#x093E;&#x0939; &#x0914;&#x0930; &#x0935;&#x093F;&#x0936;&#x0947;&#x0937;&#x091C;&#x094D;&#x091E; &#x0938;&#x0941;&#x091D;&#x093E;&#x0935;">Crop Advisory &amp; Expert Tips</h2>
+      <p class="section-sub" data-en="Get season-specific advice from our agri experts" data-hi="&#x0939;&#x092E;&#x093E;&#x0930;&#x0947; &#x0915;&#x0943;&#x0937;&#x093F; &#x0935;&#x093F;&#x0936;&#x0947;&#x0937;&#x091C;&#x094D;&#x091E;&#x094B;&#x0902; &#x0938;&#x0947; &#x0930;&#x0941;&#x0924;&#x0941;-&#x0935;&#x093F;&#x0936;&#x093F;&#x0937;&#x094D;&#x091F; &#x0938;&#x0932;&#x093E;&#x0939; &#x092A;&#x093E;&#x090F;&#x0902;">Get season-specific advice from our agri experts</p>
+    </div>
+    <div class="advisory-grid">
+      <div class="advisory-card glass animate-on-scroll">
+        <div class="advisory-icon">&#x1F33E;</div>
+        <div class="advisory-season">Rabi Season</div>
+        <h3>Wheat Cultivation Tips</h3>
+        <p>Sow between Oct 15 &ndash; Nov 15 for best yield. Use certified HD-2967 or PBW-343 varieties. Apply 120kg N, 60kg P per hectare. Irrigate at crown root initiation stage.</p>
+        <div class="advisory-tags">
+          <span>Wheat</span><span>Rabi</span><span>North India</span>
+        </div>
+        <a href="#" class="advisory-link">Read More <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="advisory-card glass animate-on-scroll delay-1">
+        <div class="advisory-icon">&#x1F345;</div>
+        <div class="advisory-season">All Season</div>
+        <h3>Tomato Disease Management</h3>
+        <p>Watch for early blight and leaf curl virus. Use copper-based fungicide for blight. For virus, control whitefly with imidacloprid. Maintain 60cm row spacing for airflow.</p>
+        <div class="advisory-tags">
+          <span>Tomato</span><span>Disease</span><span>Vegetables</span>
+        </div>
+        <a href="#" class="advisory-link">Read More <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="advisory-card glass animate-on-scroll delay-2">
+        <div class="advisory-icon">&#x1F42E;</div>
+        <div class="advisory-season">Year Round</div>
+        <h3>Diary Cattle Nutrition</h3>
+        <p>Feed 1kg concentrate per 2.5L milk produced. Ensure 8-10kg green fodder + 4-5kg dry fodder daily. Add mineral mixture 50g/day. Deworm every 6 months for optimal health.</p>
+        <div class="advisory-tags">
+          <span>Diary</span><span>Cattle</span><span>Nutrition</span>
+        </div>
+        <a href="#" class="advisory-link">Read More <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AGRI NEWS / BLOG -->
+<section class="news-section" id="agri-news">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-tag" data-en="Agri News" data-hi="&#x0915;&#x0943;&#x0937;&#x093F; &#x0938;&#x092E;&#x093E;&#x091A;&#x093E;&#x0930;">Agri News</span>
+      <h2 class="section-title" data-en="Latest Agriculture News" data-hi="&#x0928;&#x0935;&#x0940;&#x0928;&#x0924;&#x092E; &#x0915;&#x0943;&#x0937;&#x093F; &#x0938;&#x092E;&#x093E;&#x091A;&#x093E;&#x0930;">Latest Agriculture News</h2>
+    </div>
+    <div class="news-grid">
+      <div class="news-card glass animate-on-scroll">
+        <div class="news-img">&#x1F4DC;</div>
+        <div class="news-body">
+          <span class="news-tag">Policy</span>
+          <h3>PM-KISAN 17th Installment Released &mdash; &#x20B9;2000 for 9 Crore Farmers</h3>
+          <p>The government has released the 17th installment of PM-KISAN scheme, benefiting over 9 crore farmers across India with direct benefit transfer.</p>
+          <div class="news-footer"><span><i class="fas fa-calendar"></i> Mar 2026</span><a href="#">Read More &#x2192;</a></div>
+        </div>
+      </div>
+      <div class="news-card glass animate-on-scroll delay-1">
+        <div class="news-img">&#x1F4DC;</div>
+        <div class="news-body">
+          <span class="news-tag">Market</span>
+          <h3>MSP for Wheat Increased to &#x20B9;2,275/Quintal for 2025-26</h3>
+          <p>Cabinet approves higher MSP for wheat and other Rabi crops, giving farmers better price assurance for the upcoming harvest season.</p>
+          <div class="news-footer"><span><i class="fas fa-calendar"></i> Feb 2026</span><a href="#">Read More &#x2192;</a></div>
+        </div>
+      </div>
+      <div class="news-card glass animate-on-scroll delay-2">
+        <div class="news-img">&#x26C8;&#xFE0F;</div>
+        <div class="news-body">
+          <span class="news-tag">Weather</span>
+          <h3>IMD Predicts Above-Normal Monsoon for 2026 &mdash; Good News for Kharif</h3>
+          <p>India Meteorological Department forecasts 106% of Long Period Average rainfall, indicating a favorable Kharif season for paddy and pulses.</p>
+          <div class="news-footer"><span><i class="fas fa-calendar"></i> Mar 2026</span><a href="#">Read More &#x2192;</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FARMER SUCCESS STORIES -->
+<section class="success-stories-section">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-tag" data-en="Success Stories" data-hi="&#x0938;&#x092B;&#x0932;&#x0924;&#x093E; &#x0915;&#x0940; &#x0915;&#x0939;&#x093E;&#x0928;&#x093F;&#x092F;&#x093E;&#x0902;">Success Stories</span>
+      <h2 class="section-title" data-en="Farmers Who Transformed Their Lives" data-hi="&#x0915;&#x093F;&#x0938;&#x093E;&#x0928; &#x091C;&#x093F;&#x0928;&#x094D;&#x0939;&#x094B;&#x0902;&#x0928;&#x0947; &#x0905;&#x092A;&#x0928;&#x093E; &#x091C;&#x0940;&#x0935;&#x0928; &#x092C;&#x0926;&#x0932;&#x093E;">Farmers Who Transformed Their Lives</h2>
+    </div>
+    <div class="stories-grid">
+      <div class="story-card glass animate-on-scroll">
+        <div class="story-header">
+          <div class="story-avatar">RS</div>
+          <div><strong>Ramesh Singh</strong><small>Diary Farmer, Punjab</small></div>
+          <div class="story-badge">&#x1F3C6; Top Seller</div>
+        </div>
+        <p>"Before E-Kisan, I sold milk to a local diary at &#x20B9;32/L. Now I sell directly at &#x20B9;60/L to 200+ customers. My monthly income went from &#x20B9;18,000 to &#x20B9;45,000 in just 6 months!"</p>
+        <div class="story-stats">
+          <div><span>&#x20B9;45K/mo</span><small>Income</small></div>
+          <div><span>+150%</span><small>Growth</small></div>
+          <div><span>200+</span><small>Customers</small></div>
+        </div>
+      </div>
+      <div class="story-card glass animate-on-scroll delay-1">
+        <div class="story-header">
+          <div class="story-avatar" style="background:linear-gradient(135deg,var(--accent),var(--purple))">MK</div>
+          <div><strong>Mohan Kumar</strong><small>Crop Farmer, Maharashtra</small></div>
+          <div class="story-badge">&#x1F33F; Organic</div>
+        </div>
+        <p>"I switched to organic farming with help from Kisan AI. My tomatoes now sell at &#x20B9;80/kg vs &#x20B9;20/kg earlier. The AI chatbot guided me through every step of certification."</p>
+        <div class="story-stats">
+          <div><span>4x</span><small>Price</small></div>
+          <div><span>40%</span><small>Yield &#x2191;</small></div>
+          <div><span>Organic</span><small>Certified</small></div>
+        </div>
+      </div>
+      <div class="story-card glass animate-on-scroll delay-2">
+        <div class="story-header">
+          <div class="story-avatar" style="background:linear-gradient(135deg,var(--orange),var(--red))">KD</div>
+          <div><strong>Kavita Devi</strong><small>Honey Producer, Rajasthan</small></div>
+          <div class="story-badge">&#x1F36F; Premium</div>
+        </div>
+        <p>"I was selling honey at local fairs for &#x20B9;200/kg. On E-Kisan, my Wild Forest Honey sells at &#x20B9;900/kg. I've expanded from 20 to 80 beehives in one year!"</p>
+        <div class="story-stats">
+          <div><span>4.5x</span><small>Price</small></div>
+          <div><span>80</span><small>Beehives</small></div>
+          <div><span>&#x20B9;2L/mo</span><small>Revenue</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CROP DISEASE DETECTION -->
+<!-- CROP DISEASE DETECTION PAGE -->
+<div id="cropPage" style="display:none;position:fixed;inset:0;z-index:9000;background:var(--bg);overflow-y:auto">
+  <div style="max-width:1100px;margin:0 auto;padding:32px 20px 60px">
+    <!-- Header -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:32px">
+      <div style="display:flex;align-items:center;gap:14px">
+        <div style="width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#22c55e,#16a34a);display:flex;align-items:center;justify-content:center;font-size:22px">&#x1F52C;</div>
+        <div>
+          <h1 style="font-size:26px;font-weight:900;margin:0">Crop Disease Detection</h1>
+          <p style="font-size:13px;color:var(--text3);margin:0">AI-powered crop analysis � upload a photo to detect diseases</p>
+        </div>
+      </div>
+      <button onclick="hideCropPage()" class="btn-outline"><i class="fas fa-arrow-left"></i> Back to Home</button>
+    </div>
+
+    <!-- Existing crop detect content (unchanged) -->
+    <div class="crop-detect-grid">
+      <div class="crop-detect-upload glass">
+        <div class="upload-zone" id="cropUploadZone" onclick="document.getElementById('cropImageInput').click()" ondragover="event.preventDefault()" ondrop="handleCropDrop(event)">
+          <div id="cropUploadPlaceholder">
+            <div class="upload-icon-big">&#x1F4F7;</div>
+            <h3>Upload Crop Image</h3>
+            <p>Click to browse or drag &amp; drop your crop photo here</p>
+            <p style="font-size:12px;color:var(--text3);margin-top:8px">Supports JPG, PNG, WEBP &mdash; Max 10MB</p>
+            <button class="btn-primary" style="margin-top:16px" type="button"><i class="fas fa-camera"></i> Choose Photo</button>
+          </div>
+          <div id="cropImagePreview" style="display:none">
+            <img id="cropPreviewImg" src="" alt="Crop preview" style="max-width:100%;max-height:280px;border-radius:12px;object-fit:cover"/>
+            <button class="btn-glass" style="margin-top:12px;width:100%" onclick="resetCropDetect(event)"><i class="fas fa-redo"></i> Upload Different Image</button>
+          </div>
+        </div>
+        <input type="file" id="cropImageInput" accept="image/*" style="display:none" onchange="handleCropImageSelect(this)"/>
+        <button class="btn-primary" id="detectBtn" style="width:100%;padding:14px;font-size:15px;margin-top:16px;display:none" onclick="runCropDetection()">
+          <i class="fas fa-search"></i> Detect Disease
+        </button>
+      </div>
+      <div class="crop-detect-result glass" id="cropDetectResult">
+        <div id="cropResultPlaceholder" style="text-align:center;padding:60px 20px;color:var(--text3)">
+          <div style="font-size:64px;margin-bottom:16px">&#x1F52C;</div>
+          <h3 style="font-size:18px;font-weight:600;margin-bottom:8px">AI Analysis Ready</h3>
+          <p style="font-size:14px">Upload a crop image to get instant disease detection, treatment advice, and prevention tips</p>
+          <div class="detect-features">
+            <div class="detect-feature"><i class="fas fa-check-circle" style="color:var(--primary)"></i> Identifies 50+ crop diseases</div>
+            <div class="detect-feature"><i class="fas fa-check-circle" style="color:var(--primary)"></i> Treatment recommendations</div>
+            <div class="detect-feature"><i class="fas fa-check-circle" style="color:var(--primary)"></i> Prevention strategies</div>
+            <div class="detect-feature"><i class="fas fa-check-circle" style="color:var(--primary)"></i> Organic &amp; chemical options</div>
+          </div>
+        </div>
+        <div id="cropResultContent" style="display:none">
+          <div class="result-header">
+            <div class="result-status" id="resultStatus"></div>
+            <div class="result-confidence" id="resultConfidence"></div>
+          </div>
+          <div class="result-disease" id="resultDisease"></div>
+          <div class="result-section">
+            <h4><i class="fas fa-exclamation-triangle" style="color:var(--orange)"></i> Symptoms Detected</h4>
+            <p id="resultSymptoms"></p>
+          </div>
+          <div class="result-section">
+            <h4><i class="fas fa-flask" style="color:var(--accent)"></i> Treatment</h4>
+            <div id="resultTreatment"></div>
+          </div>
+          <div class="result-section">
+            <h4><i class="fas fa-shield-alt" style="color:var(--primary)"></i> Prevention</h4>
+            <div id="resultPrevention"></div>
+          </div>
+          <div class="result-section">
+            <h4><i class="fas fa-store" style="color:var(--purple)"></i> Recommended Products</h4>
+            <div id="resultProducts"></div>
+          </div>
+        </div>
+        <div id="cropDetecting" style="display:none;text-align:center;padding:60px 20px">
+          <div class="detect-spinner"></div>
+          <p style="margin-top:20px;font-weight:600">Analyzing crop image...</p>
+          <p style="font-size:13px;color:var(--text3);margin-top:8px">AI is scanning for diseases, pests &amp; deficiencies</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- APP DOWNLOAD CTA -->
+<section class="app-download-section">
+  <div class="section-container" style="padding-top:80px;padding-bottom:80px">
+    <div class="app-download-grid">
+      <div class="app-download-content animate-on-scroll">
+        <span class="section-tag" data-en="Mobile App" data-hi="&#x092E;&#x094B;&#x092C;&#x093E;&#x0907;&#x0932; &#x090F;&#x092A;">Mobile App</span>
+        <h2 class="section-title" style="text-align:left" data-en="Manage Your Farm on the Go" data-hi="&#x091A;&#x0932;&#x0924;&#x0947;-&#x092B;&#x093F;&#x0930;&#x0924;&#x0947; &#x0905;&#x092A;&#x0928;&#x0947; &#x0916;&#x0947;&#x0924; &#x0915;&#x094B; &#x092A;&#x094D;&#x0930;&#x092C;&#x0902;&#x0927;&#x093F;&#x0924; &#x0915;&#x0930;&#x0947;&#x0902;">Manage Your Farm on the Go</h2>
+        <p style="color:var(--text3);margin-bottom:32px"
+           data-en="Download the E-Kisan app for real-time prices, instant orders, weather alerts and AI crop advice &mdash; all in your pocket."
+           data-hi="&#x0924;&#x0924;&#x094D;&#x0915;&#x093E;&#x0932; &#x092E;&#x0942;&#x0932;&#x094D;&#x092F;, &#x0924;&#x0924;&#x094D;&#x0915;&#x093E;&#x0932; &#x0911;&#x0930;&#x094D;&#x0921;&#x0930;, &#x092E;&#x094C;&#x0938;&#x092E; &#x0905;&#x0932;&#x0930;&#x094D;&#x091F; &#x0914;&#x0930; AI &#x092B;&#x0938;&#x0932; &#x0938;&#x0932;&#x093E;&#x0939; &#x0915;&#x0947; &#x0932;&#x093F;&#x090F; E-Kisan &#x090F;&#x092A; &#x0921;&#x093E;&#x0909;&#x0928;&#x0932;&#x094B;&#x0921; &#x0915;&#x0930;&#x0947;&#x0902;&#x0964;">Download the E-Kisan app for real-time prices, instant orders, weather alerts and AI crop advice &mdash; all in your pocket.</p>
+        <div class="app-features">
+          <div class="app-feature"><i class="fas fa-bell"></i><span data-en="Real-time price alerts" data-hi="&#x0924;&#x0924;&#x094D;&#x0915;&#x093E;&#x0932; &#x092E;&#x0942;&#x0932;&#x094D;&#x092F; &#x0905;&#x0932;&#x0930;&#x094D;&#x091F;">Real-time price alerts</span></div>
+          <div class="app-feature"><i class="fas fa-cloud-sun"></i><span data-en="Hyperlocal weather" data-hi="&#x0939;&#x093E;&#x0907;&#x092A;&#x0930;&#x0932;&#x094B;&#x0915;&#x0932; &#x092E;&#x094C;&#x0938;&#x092E;">Hyperlocal weather</span></div>
+          <div class="app-feature"><i class="fas fa-robot"></i><span data-en="AI crop advisor" data-hi="AI &#x092B;&#x0938;&#x0932; &#x0938;&#x0932;&#x093E;&#x0939;&#x0915;&#x093E;&#x0930;">AI crop advisor</span></div>
+          <div class="app-feature"><i class="fas fa-truck"></i><span data-en="Live order tracking" data-hi="&#x0932;&#x093E;&#x0907;&#x0935; &#x0911;&#x0930;&#x094D;&#x0921;&#x0930; &#x091F;&#x094D;&#x0930;&#x0948;&#x0915;&#x093F;&#x0902;&#x0917;">Live order tracking</span></div>
+        </div>
+        <div class="app-buttons">
+          <a href="#" class="app-store-btn">
+            <i class="fab fa-google-play"></i>
+            <div><small>Get it on</small><strong>Google Play</strong></div>
+          </a>
+          <a href="#" class="app-store-btn">
+            <i class="fab fa-apple"></i>
+            <div><small>Download on</small><strong>App Store</strong></div>
+          </a>
+        </div>
+      </div>
+      <div class="app-download-visual animate-on-scroll delay-2">
+        <div class="app-mockup">
+          <div class="app-screen">
+            <div style="background:var(--primary);padding:12px 16px;border-radius:12px 12px 0 0;display:flex;align-items:center;gap:8px">
+              <span style="font-size:18px">&#x1F4B0;</span>
+              <span style="color:#fff;font-weight:700;font-size:14px">E-Kisan App</span>
+            </div>
+            <div style="padding:16px;display:flex;flex-direction:column;gap:10px">
+              <div style="background:rgba(34,197,94,0.1);border-radius:10px;padding:12px;display:flex;gap:10px;align-items:center">
+                <span style="font-size:24px">&#x1F4B0;</span>
+                <div><div style="font-size:12px;font-weight:700">Today's Prices</div><div style="font-size:11px;color:var(--text3)">Milk &#x20B9;62/L &#x2191; &mdash; Wheat &#x20B9;46/kg &#x2191;</div></div>
+              </div>
+              <div style="background:rgba(59,130,246,0.1);border-radius:10px;padding:12px;display:flex;gap:10px;align-items:center">
+                <span style="font-size:24px">&#x2600;&#xFE0F;</span>
+                <div><div style="font-size:12px;font-weight:700">Weather Alert</div><div style="font-size:11px;color:var(--text3)">Rain expected in 2 days</div></div>
+              </div>
+              <div style="background:rgba(139,92,246,0.1);border-radius:10px;padding:12px;display:flex;gap:10px;align-items:center">
+                <span style="font-size:24px">&#x1F6D2;</span>
+                <div><div style="font-size:12px;font-weight:700">New Order!</div><div style="font-size:11px;color:var(--text3)">5kg Organic Wheat &mdash; &#x20B9;225</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-brand">
+      <div class="nav-logo">
+        <img src="logo.svg" class="logo-img" alt="E-Kisan Logo"/>
+        <span class="logo-text">E-<span class="logo-accent">Kisan</span></span>
+      </div>
+      <p data-en="Empowering farmers, connecting markets, transforming agriculture."
+         data-hi="&#x0915;&#x093F;&#x0938;&#x093E;&#x0928;&#x094B;&#x0902; &#x0915;&#x094B; &#x0936;&#x0915;&#x094D;&#x0924;&#x093F; &#x0926;&#x0947;&#x0928;&#x093E;, &#x092C;&#x093E;&#x091C;&#x093C;&#x093E;&#x0930;&#x094B;&#x0902; &#x0915;&#x094B; &#x091C;&#x094B;&#x0921;&#x093C;&#x0928;&#x093E;, &#x0915;&#x0943;&#x0937;&#x093F; &#x0915;&#x094B; &#x092C;&#x0926;&#x0932;&#x0928;&#x093E;&#x0964;">Empowering farmers, connecting markets, transforming agriculture.</p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <h4>Platform</h4>
+      <a href="marketplace.html">Marketplace</a>
+      <a href="farmer-dashboard.html">Farmer Dashboard</a>
+      <a href="customer-dashboard.html">Customer Dashboard</a>
+      <a href="admin-dashboard.html">Admin Panel</a>
+    </div>
+    <div class="footer-links">
+      <h4>Company</h4>
+      <a href="#about">About Us</a>
+      <a href="#features">Features</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="footer-links">
+      <h4>Support</h4>
+      <a href="#">Help Center</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">API Docs</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&#x00A9; 2026 E-Kisan. Built with &#x2764;&#xFE0F; for Indian Farmers.</p>
+  </div>
+</footer>
+
+<!-- WEATHER DETECTION PAGE -->
+<div id="weatherPage" style="display:none;position:fixed;inset:0;z-index:9000;background:var(--bg);overflow-y:auto">
+  <div style="max-width:860px;margin:0 auto;padding:32px 20px 60px">
+    <!-- Header -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:32px">
+      <div style="display:flex;align-items:center;gap:14px">
+        <div style="width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#3b82f6,#06b6d4);display:flex;align-items:center;justify-content:center;font-size:22px">&#x1F326;&#xFE0F;</div>
+        <div>
+          <h1 style="font-size:26px;font-weight:900;margin:0">Weather Detection</h1>
+          <p style="font-size:13px;color:var(--text3);margin:0">Live real-time weather for any location in India</p>
+        </div>
+      </div>
+      <button onclick="hideWeatherPage()" class="btn-outline"><i class="fas fa-arrow-left"></i> Back to Home</button>
+    </div>
+
+    <!-- Search Form -->
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:28px;margin-bottom:28px">
+      <h3 style="font-size:16px;font-weight:700;margin:0 0 20px;color:var(--text2)"><i class="fas fa-search" style="color:var(--accent);margin-right:8px"></i>Search Location</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+        <div>
+          <label style="font-size:12px;font-weight:600;color:var(--text3);display:block;margin-bottom:6px">CITY NAME *</label>
+          <input id="wCity" type="text" placeholder="e.g. Mumbai, Pune, Delhi" style="width:100%;padding:12px 16px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:14px;box-sizing:border-box" onkeypress="if(event.key==='Enter')fetchWeather()"/>
+        </div>
+        <div>
+          <label style="font-size:12px;font-weight:600;color:var(--text3);display:block;margin-bottom:6px">DATE</label>
+          <input id="wDate" type="date" style="width:100%;padding:12px 16px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:14px;box-sizing:border-box"/>
+        </div>
+      </div>
+      <button onclick="fetchWeather()" style="width:100%;padding:14px;background:linear-gradient(135deg,#3b82f6,#06b6d4);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px">
+        <i class="fas fa-cloud-sun"></i> Get Live Weather
+      </button>
+    </div>
+
+    <!-- Result -->
+    <div id="weatherResult" style="display:none"></div>
+    <div id="weatherLoader" style="display:none;text-align:center;padding:48px">
+      <div style="font-size:48px;animation:spin 1s linear infinite;display:inline-block">&#x1F300;</div>
+      <p style="margin-top:16px;color:var(--text3);font-size:15px">Fetching live weather data...</p>
+    </div>
+    <div id="weatherError" style="display:none;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:14px;padding:24px;text-align:center;color:var(--red)"></div>
+  </div>
+</div>
+
+<!-- HELP DESK FAB -->
+<div class="chatbot-fab" id="helpDeskFab" onclick="toggleHelpDesk()" style="bottom:130px;background:linear-gradient(135deg,#f97316,#ef4444)">
+  <i class="fas fa-headset"></i>
+  <span class="chatbot-badge" style="background:var(--primary)">?</span>
+</div>
+
+<!-- HELP DESK OVERLAY -->
+<div id="helpDeskOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);backdrop-filter:blur(8px);z-index:9998;align-items:center;justify-content:center">
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:32px;width:520px;max-width:95vw;max-height:90vh;overflow-y:auto;position:relative;animation:slideUp 0.3s ease">
+    <button onclick="toggleHelpDesk()" style="position:absolute;top:16px;right:16px;background:none;border:none;color:var(--text3);font-size:20px;cursor:pointer"><i class="fas fa-times"></i></button>
+    <div style="text-align:center;margin-bottom:24px">
+      <div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#f97316,#ef4444);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:24px"><i class="fas fa-headset" style="color:#fff"></i></div>
+      <h2 style="font-size:22px;font-weight:800;margin-bottom:4px">Help Desk</h2>
+      <p style="font-size:13px;color:var(--text3)">We're here to help. Fill the form and we'll get back to you.</p>
+    </div>
+    <form onsubmit="submitHelpDesk(event)">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+        <div>
+          <label style="display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:6px">Full Name *</label>
+          <input id="hdName" type="text" required placeholder="Your full name" style="width:100%;background:var(--surface2);border:1px solid var(--border2);color:var(--text);padding:10px 12px;border-radius:10px;font-size:13px;outline:none;box-sizing:border-box" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--border2)'"/>
+        </div>
+        <div>
+          <label style="display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:6px">Mobile Number *</label>
+          <input id="hdPhone" type="tel" required placeholder="+91 98765 43210" maxlength="13" style="width:100%;background:var(--surface2);border:1px solid var(--border2);color:var(--text);padding:10px 12px;border-radius:10px;font-size:13px;outline:none;box-sizing:border-box" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--border2)'"/>
+        </div>
+      </div>
+      <div style="margin-bottom:14px">
+        <label style="display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:6px">Email *</label>
+        <input id="hdEmail" type="email" required placeholder="your@email.com" style="width:100%;background:var(--surface2);border:1px solid var(--border2);color:var(--text);padding:10px 12px;border-radius:10px;font-size:13px;outline:none;box-sizing:border-box" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--border2)'"/>
+      </div>
+      <div style="margin-bottom:14px">
+        <label style="display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:6px">Address</label>
+        <input id="hdAddress" type="text" placeholder="Village / City / District" style="width:100%;background:var(--surface2);border:1px solid var(--border2);color:var(--text);padding:10px 12px;border-radius:10px;font-size:13px;outline:none;box-sizing:border-box" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--border2)'"/>
+      </div>
+      <div style="margin-bottom:14px">
+        <label style="display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:6px">Query Type * <span style="color:var(--text3);font-weight:400">(select multiple)</span></label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px" id="hdQueryOptions">
+          <label style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--surface2);border:1px solid var(--border2);border-radius:8px;cursor:pointer;font-size:13px;transition:all 0.2s" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--border2)'"><input type="checkbox" value="Order Issue" style="accent-color:var(--primary)"> Order Issue</label>
+          <label style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--surface2);border:1px solid var(--border2);border-radius:8px;cursor:pointer;font-size:13px;transition:all 0.2s" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--border2)'"><input type="checkbox" value="Payment Problem" style="accent-color:var(--primary)"> Payment Problem</label>
+          <label style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--surface2);border:1px solid var(--border2);border-radius:8px;cursor:pointer;font-size:13px;transition:all 0.2s" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--border2)'"><input type="checkbox" value="Product Quality" style="accent-color:var(--primary)"> Product Quality</label>
+          <label style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--surface2);border:1px solid var(--border2);border-radius:8px;cursor:pointer;font-size:13px;transition:all 0.2s" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--border2)'"><input type="checkbox" value="Delivery Delay" style="accent-color:var(--primary)"> Delivery Delay</label>
+          <label style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--surface2);border:1px solid var(--border2);border-radius:8px;cursor:pointer;font-size:13px;transition:all 0.2s" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--border2)'"><input type="checkbox" value="Account / Login" style="accent-color:var(--primary)"> Account / Login</label>
+          <label style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--surface2);border:1px solid var(--border2);border-radius:8px;cursor:pointer;font-size:13px;transition:all 0.2s" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--border2)'"><input type="checkbox" value="Farmer Registration" style="accent-color:var(--primary)"> Farmer Registration</label>
+          <label style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--surface2);border:1px solid var(--border2);border-radius:8px;cursor:pointer;font-size:13px;transition:all 0.2s" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--border2)'"><input type="checkbox" value="Marketplace Issue" style="accent-color:var(--primary)"> Marketplace Issue</label>
+          <label style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--surface2);border:1px solid var(--border2);border-radius:8px;cursor:pointer;font-size:13px;transition:all 0.2s" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--border2)'"><input type="checkbox" value="Technical Bug" style="accent-color:var(--primary)"> Technical Bug</label>
+          <label style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--surface2);border:1px solid var(--border2);border-radius:8px;cursor:pointer;font-size:13px;transition:all 0.2s" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--border2)'"><input type="checkbox" value="Refund Request" style="accent-color:var(--primary)"> Refund Request</label>
+          <label style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--surface2);border:1px solid var(--border2);border-radius:8px;cursor:pointer;font-size:13px;transition:all 0.2s" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--border2)'"><input type="checkbox" value="Other" style="accent-color:var(--primary)"> Other</label>
+        </div>
+      </div>
+      <div style="margin-bottom:20px">
+        <label style="display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:6px">Message *</label>
+        <textarea id="hdMessage" required rows="3" placeholder="Describe your issue in detail..." style="width:100%;background:var(--surface2);border:1px solid var(--border2);color:var(--text);padding:10px 12px;border-radius:10px;font-size:13px;outline:none;resize:vertical;font-family:inherit;box-sizing:border-box" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--border2)'"></textarea>
+      </div>
+      <button type="submit" style="width:100%;padding:14px;background:linear-gradient(135deg,#f97316,#ef4444);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;transition:all 0.2s" onmouseover="this.style.opacity='0.9'" onmouseout="this.style.opacity='1'">
+        <i class="fas fa-paper-plane"></i> Submit Query
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- CHATBOT -->
+<div class="chatbot-fab" id="chatbotFab" onclick="toggleChatbot()">
+  <i class="fas fa-robot"></i>
+  <span class="chatbot-badge">AI</span>
+</div>
+<div class="chatbot-window" id="chatbotWindow">
+  <div class="chatbot-header">
+    <div class="chatbot-info">
+      <div class="chatbot-avatar"><i class="fas fa-robot"></i></div>
+      <div><strong>Kisan AI</strong><small>Online &mdash; Powered by AI</small></div>
+    </div>
+    <button onclick="toggleChatbot()"><i class="fas fa-times"></i></button>
+  </div>
+  <div style="display:flex;gap:6px;padding:8px 16px;background:var(--surface2);border-bottom:1px solid var(--border)">
+    <span style="font-size:12px;color:var(--text3);align-self:center">Lang:</span>
+    <button id="langBtn_en" class="lang-btn active" onclick="setLang('en')">EN</button>
+    <button id="langBtn_hi" class="lang-btn" onclick="setLang('hi')">&#x939;&#x93F;&#x902;&#x926;&#x940;</button>
+    <button id="langBtn_mr" class="lang-btn" onclick="setLang('mr')">&#x92E;&#x930;&#x93E;&#x920;&#x940;</button>
+    <button id="langBtn_auto" class="lang-btn" onclick="setLang('auto')">Auto</button>
+  </div>
+  <div class="chatbot-messages" id="chatMessages">
+    <div class="chat-msg bot">
+      <div class="msg-bubble">Namaste! &#x1F44B; I'm Kisan AI. How can I help you today?<br/><br/>
+        <div class="quick-replies">
+          <button onclick="quickReply('crop suggestions')">&#x1F33F; Crop Suggestions</button>
+          <button onclick="quickReply('weather advice')">&#x26C5; Weather Advice</button>
+          <button onclick="quickReply('market trends')">&#x1F4B0; Market Trends</button>
+          <button onclick="quickReply('best practices')">&#x2705; Best Practices</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="chatbot-input">
+    <input type="text" id="chatInput" placeholder="Ask me anything about farming..." onkeypress="handleChatKey(event)"/>
+    <button onclick="sendChat()"><i class="fas fa-paper-plane"></i></button>
+  </div>
+</div>
+
+<!-- NOTIFICATION TOAST -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="index.js"></script>
+<script src="chatbot.js"></script>
+</body>
+</html>

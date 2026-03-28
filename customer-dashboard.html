@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Customer Dashboard &ndash; E-Kisan</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="dashboard.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>.lang-btn{background:none;border:1px solid var(--border2);color:var(--text3);padding:3px 8px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;transition:var(--transition)}.lang-btn:hover,.lang-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}</style>
+</head>
+<body>
+<div class="dash-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="nav-logo"><img src="logo.svg" class="logo-img" alt="E-Kisan Logo"/><span class="logo-text">E-<span class="logo-accent">Kisan</span></span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <button class="sidebar-link active" onclick="showPage('overview', this)"><i class="fas fa-th-large"></i> Overview</button>
+      <button class="sidebar-link" onclick="showPage('browse', this)"><i class="fas fa-store"></i> Browse Products</button>
+      <button class="sidebar-link" onclick="showPage('cart', this)"><i class="fas fa-shopping-cart"></i> My Cart <span class="badge" id="cartBadge">0</span></button>
+      <button class="sidebar-link" onclick="showPage('orders', this)"><i class="fas fa-box"></i> My Orders</button>
+      <button class="sidebar-link" onclick="showPage('tracking', this)"><i class="fas fa-truck"></i> Track Order</button>
+      <div class="nav-section-label">Account</div>
+      <button class="sidebar-link" onclick="showPage('wishlist', this)"><i class="fas fa-heart"></i> Wishlist</button>
+      <button class="sidebar-link" onclick="showPage('notifications', this)"><i class="fas fa-bell"></i> Notifications</button>
+      <button class="sidebar-link" onclick="showPage('profile', this)"><i class="fas fa-user"></i> Profile</button>
+      <button class="sidebar-link" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar" id="userAvatar"></div>
+        <div><strong id="userName"></strong><small id="userEmail"></small></div>
+        <span class="user-role-badge role-customer">Customer</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="dash-main">
+    <header class="dash-topbar">
+      <button class="icon-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+      <span class="topbar-title" id="pageTitle">Overview</span>
+      <div class="topbar-actions">
+        <button class="btn-theme" onclick="toggleTheme()"><i class="fas fa-moon"></i></button>
+        <button class="icon-btn" onclick="showPage('cart', null)"><i class="fas fa-shopping-cart"></i><span class="notif-dot"></span></button>
+        <a href="marketplace.html" class="btn-primary btn-sm"><i class="fas fa-store"></i> Marketplace</a>
+      </div>
+    </header>
+
+    <div class="dash-content">
+
+      <!-- OVERVIEW -->
+      <section class="page-section active" id="page-overview">
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-card-header"><div class="stat-card-icon" style="background:rgba(34,197,94,0.1);color:var(--primary)"><i class="fas fa-box"></i></div></div><div class="stat-card-value" id="overviewTotalOrders">0</div><div class="stat-card-label">Total Orders</div></div>
+          <div class="stat-card"><div class="stat-card-header"><div class="stat-card-icon" style="background:rgba(59,130,246,0.1);color:var(--accent)"><i class="fas fa-rupee-sign"></i></div></div><div class="stat-card-value" id="overviewTotalSpent">&#8377;0</div><div class="stat-card-label">Total Spent</div></div>
+          <div class="stat-card"><div class="stat-card-header"><div class="stat-card-icon" style="background:rgba(139,92,246,0.1);color:var(--purple)"><i class="fas fa-heart"></i></div></div><div class="stat-card-value" id="overviewWishlist">0</div><div class="stat-card-label">Wishlist Items</div></div>
+          <div class="stat-card"><div class="stat-card-header"><div class="stat-card-icon" style="background:rgba(249,115,22,0.1);color:var(--orange)"><i class="fas fa-star"></i></div></div><div class="stat-card-value" id="overviewRating">&mdash;</div><div class="stat-card-label">Avg. Rating Given</div></div>
+        </div>
+        <div class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-header"><h3>Spending History</h3></div>
+            <canvas id="spendingChart" height="80"></canvas>
+          </div>
+          <div class="chart-card">
+            <div class="chart-header"><h3>Category Preferences</h3></div>
+            <canvas id="prefChart" height="160"></canvas>
+          </div>
+        </div>
+        <div class="table-card">
+          <div class="table-header"><h3>Recent Orders</h3><button class="btn-primary btn-sm" onclick="showPage('orders', null)">View All</button></div>
+          <table><thead><tr><th>Order ID</th><th>Product</th><th>Farmer</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead>
+          <tbody id="custOrdersBody"></tbody></table>
+        </div>
+      </section>
+
+      <!-- BROWSE PRODUCTS -->
+      <section class="page-section" id="page-browse">
+        <div style="display:flex;gap:16px;margin-bottom:24px;flex-wrap:wrap;align-items:center">
+          <input type="text" class="search-input" style="flex:1;min-width:200px" placeholder="Search products..." oninput="filterProducts(this.value)"/>
+          <select class="select-input" onchange="filterByCategory(this.value)">
+            <option value="">All Categories</option>
+            <option>Diary</option><option>Vegetables</option><option>Fruits</option><option>Grains</option><option>Organic</option>
+          </select>
+          <select class="select-input" onchange="sortProducts(this.value)">
+            <option>Sort: Relevance</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+          </select>
+        </div>
+        <div class="products-grid" id="browseGrid"></div>
+      </section>
+
+      <!-- CART -->
+      <section class="page-section" id="page-cart">
+        <h2 style="font-size:24px;font-weight:800;margin-bottom:24px">My Cart</h2>
+        <div class="cart-layout">
+          <div class="cart-items" id="cartItems"></div>
+          <div class="order-summary">
+            <h3>Order Summary</h3>
+            <div class="summary-row"><span>Subtotal</span><span id="subtotal">₹0</span></div>
+            <div class="summary-row"><span>Delivery</span><span style="color:var(--primary)">FREE</span></div>
+            <div class="summary-row" id="discountRow" style="display:none"><span>Discount</span><span style="color:var(--primary)" id="discountAmt"></span></div>
+            <div class="summary-row total"><span>Total</span><span id="totalAmount">₹0</span></div>
+            <div style="margin:16px 0">
+              <input type="text" class="form-input" id="couponInput" placeholder="Enter coupon code" style="margin-bottom:8px" oninput="this.value=this.value.toUpperCase()"/>
+              <button class="btn-glass" style="width:100%" onclick="applyCoupon()">Apply Coupon</button>
+              <div id="couponMsg" style="font-size:12px;margin-top:6px;text-align:center"></div>
+            </div>
+            <button class="btn-primary" style="width:100%;padding:16px;font-size:16px" onclick="openPayment()">
+              <i class="fas fa-lock"></i> Proceed to Pay
+            </button>
+            <p style="text-align:center;font-size:12px;color:var(--text3);margin-top:12px"><i class="fas fa-shield-alt"></i> 100% Secure Payment</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ORDERS -->
+      <section class="page-section" id="page-orders">
+        <h2 style="font-size:24px;font-weight:800;margin-bottom:24px">My Orders</h2>
+        <div class="table-card">
+          <div class="table-header"><h3>Order History</h3>
+            <input type="text" class="search-input" placeholder="Search orders..." oninput="filterTable(this, 'fullOrdersBody')"/>
+          </div>
+          <table><thead><tr><th>Order ID</th><th>Product</th><th>Farmer</th><th>Amount</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+          <tbody id="fullOrdersBody"></tbody></table>
+        </div>
+      </section>
+
+      <!-- TRACKING -->
+      <section class="page-section" id="page-tracking">
+        <h2 style="font-size:24px;font-weight:800;margin-bottom:24px">Track Order</h2>
+        <div style="display:flex;gap:12px;margin-bottom:24px">
+          <input type="text" class="search-input" style="flex:1" placeholder="Enter Order ID (e.g. #ORD-001)" id="trackInput"/>
+          <button class="btn-primary" onclick="trackOrder()"><i class="fas fa-search"></i> Track</button>
+        </div>
+        <div id="trackingResult" style="display:none">
+          <div class="chart-card" style="margin-bottom:24px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+              <div><h3 style="font-size:18px;font-weight:700">Order #ORD-002</h3><p style="color:var(--text3);font-size:14px">Desi Ghee ? 1kg ? ?580</p></div>
+              <span class="status-badge status-processing">Processing</span>
+            </div>
+            <div class="tracking-steps">
+              <div class="tracking-step">
+                <div class="tracking-line"><div class="tracking-dot done"></div><div class="tracking-connector done"></div></div>
+                <div class="tracking-info"><h4>Order Placed</h4><p>Jan 16, 2024 ? 10:30 AM</p></div>
+              </div>
+              <div class="tracking-step">
+                <div class="tracking-line"><div class="tracking-dot done"></div><div class="tracking-connector done"></div></div>
+                <div class="tracking-info"><h4>Payment Confirmed</h4><p>Jan 16, 2024 ? 10:32 AM</p></div>
+              </div>
+              <div class="tracking-step">
+                <div class="tracking-line"><div class="tracking-dot active"></div><div class="tracking-connector"></div></div>
+                <div class="tracking-info"><h4>Being Prepared by Farmer</h4><p>Jan 16, 2024 ? 2:00 PM (Est.)</p></div>
+              </div>
+              <div class="tracking-step">
+                <div class="tracking-line"><div class="tracking-dot"></div><div class="tracking-connector"></div></div>
+                <div class="tracking-info"><h4>Out for Delivery</h4><p>Jan 17, 2024 (Est.)</p></div>
+              </div>
+              <div class="tracking-step">
+                <div class="tracking-line"><div class="tracking-dot"></div></div>
+                <div class="tracking-info"><h4>Delivered</h4><p>Jan 17-18, 2024 (Est.)</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WISHLIST -->
+      <section class="page-section" id="page-wishlist">
+        <h2 style="font-size:24px;font-weight:800;margin-bottom:24px">My Wishlist</h2>
+        <div class="products-grid" id="wishlistGrid"></div>
+      </section>
+
+      <!-- NOTIFICATIONS -->
+      <section class="page-section" id="page-notifications">
+        <h2 style="font-size:24px;font-weight:800;margin-bottom:24px">Notifications</h2>
+        <div class="notif-list" id="notifList"></div>
+      </section>
+
+      <!-- PROFILE -->
+      <section class="page-section" id="page-profile">
+        <h2 style="font-size:24px;font-weight:800;margin-bottom:24px">My Profile</h2>
+        <div class="electric-border" style="border-radius:24px">
+        <div class="form-card" style="border:none;border-radius:22px">
+          <div style="display:flex;align-items:center;gap:24px;margin-bottom:32px">
+            <div style="position:relative;display:inline-block">
+              <div id="profileAvatar" style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--purple));display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;color:#fff;overflow:hidden">
+                <img id="profilePhotoImg" src="" alt="" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:50%"/>
+                <span id="profileAvatarInitials"></span>
+              </div>
+              <button onclick="document.getElementById('profilePhotoInput').click()" title="Change Photo" style="position:absolute;bottom:0;right:0;width:26px;height:26px;border-radius:50%;background:var(--accent);border:2px solid var(--surface);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px"><i class="fas fa-camera"></i></button>
+              <input type="file" id="profilePhotoInput" accept="image/*" style="display:none" onchange="handleProfilePhoto(this)"/>
+            </div>
+            <div>
+              <h3 id="profileName" style="font-size:20px;font-weight:700"></h3>
+              <p style="color:var(--text3)">Customer &bull; E-Kisan</p>
+              <button class="btn-primary btn-sm" style="margin-top:8px" onclick="document.getElementById('profilePhotoInput').click()"><i class="fas fa-camera"></i> Change Photo</button>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group"><label class="form-label">Full Name</label><input type="text" class="form-input" id="profileNameInput"/></div>
+            <div class="form-group"><label class="form-label">Phone</label><input type="tel" class="form-input" id="profilePhoneInput"/></div>
+            <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" id="profileEmailInput"/></div>
+            <div class="form-group"><label class="form-label">City</label><input type="text" class="form-input" id="profileCityInput" placeholder="Your city"/></div>
+            <div class="form-group full"><label class="form-label">Delivery Address</label><textarea class="form-textarea" id="profileAddressInput" placeholder="Enter your delivery address"></textarea></div>
+          </div>
+          <button class="btn-primary" style="margin-top:16px" onclick="saveProfile()"><i class="fas fa-save"></i> Save Changes</button>
+        </div>
+        </div><!-- /electric-border -->
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="modal-overlay" id="paymentModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3><i class="fas fa-lock" style="color:var(--primary)"></i> Secure Payment</h3>
+      <button class="modal-close" onclick="closePayment()"><i class="fas fa-times"></i></button>
+    </div>
+    <div style="margin-bottom:20px">
+      <div style="display:flex;justify-content:space-between;padding:12px;background:var(--surface2);border-radius:10px;margin-bottom:16px">
+        <span style="color:var(--text3)">Order Total</span>
+        <span style="font-size:20px;font-weight:800;color:var(--primary)" id="modalTotal">?0</span>
+      </div>
+    </div>
+    <div class="payment-methods">
+      <div class="payment-method selected" onclick="selectPayment(this)"><i class="fas fa-credit-card"></i><span>Card</span></div>
+      <div class="payment-method" onclick="selectPayment(this)"><i class="fas fa-mobile-alt"></i><span>UPI</span></div>
+      <div class="payment-method" onclick="selectPayment(this)"><i class="fas fa-university"></i><span>Net Banking</span></div>
+      <div class="payment-method" onclick="selectPayment(this)"><i class="fas fa-wallet"></i><span>Wallet</span></div>
+    </div>
+    <div id="cardForm">
+      <div class="form-group" style="margin-bottom:12px"><label class="form-label">Card Number</label><input type="text" class="form-input" placeholder="4242 4242 4242 4242" maxlength="19"/></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="form-group"><label class="form-label">Expiry</label><input type="text" class="form-input" placeholder="MM/YY"/></div>
+        <div class="form-group"><label class="form-label">CVV</label><input type="text" class="form-input" placeholder="123" maxlength="3"/></div>
+      </div>
+    </div>
+    <button class="btn-primary" style="width:100%;padding:16px;font-size:16px;margin-top:16px" onclick="processPayment()">
+      <i class="fas fa-lock"></i> Pay Now via Razorpay
+    </button>
+    <p style="text-align:center;font-size:12px;color:var(--text3);margin-top:12px">&#128274; 256-bit SSL Encrypted &bull; Powered by Razorpay</p>
+  </div>
+</div>
+
+<div class="chatbot-fab" id="chatbotFab" onclick="toggleChatbot()"><i class="fas fa-robot"></i><span class="chatbot-badge">AI</span></div>
+<div class="chatbot-window" id="chatbotWindow">
+  <div class="chatbot-header">
+    <div class="chatbot-info"><div class="chatbot-avatar"><i class="fas fa-robot"></i></div><div><strong>Kisan AI</strong><small>Online</small></div></div>
+    <button onclick="toggleChatbot()"><i class="fas fa-times"></i></button>
+  </div>
+  <div style="display:flex;gap:6px;padding:8px 16px;background:var(--surface2);border-bottom:1px solid var(--border)"><span style="font-size:12px;color:var(--text3);align-self:center">Lang:</span><button id="langBtn_en" class="lang-btn active" onclick="setLang('en')">EN</button><button id="langBtn_hi" class="lang-btn" onclick="setLang('hi')">&#2361;&#2367;&#2306;&#2342;&#2368;</button><button id="langBtn_mr" class="lang-btn" onclick="setLang('mr')">&#2350;&#2352;&#2366;&#2336;&#2368;</button><button id="langBtn_auto" class="lang-btn" onclick="setLang('auto')">Auto</button></div>
+  <div class="chatbot-messages" id="chatMessages">
+    <div class="chat-msg bot"><div class="msg-bubble" id="chatbotWelcome">Hi! &#128075; Looking for fresh farm products?<div class="quick-replies"><button onclick="quickReply('best diary products')">&#129371; Diary</button><button onclick="quickReply('organic vegetables')">&#129382; Organic</button><button onclick="quickReply('seasonal fruits')">&#127822; Fruits</button></div></div></div>
+  </div>
+  <div class="chatbot-input"><input type="text" id="chatInput" placeholder="Ask about products..." onkeypress="handleChatKey(event)"/><button onclick="sendChat()"><i class="fas fa-paper-plane"></i></button></div>
+</div>
+<div class="toast-container" id="toastContainer"></div>
+<script src="api.js"></script>
+<script src="customer.js"></script>
+<script src="chatbot.js"></script>
+</body>
+</html>
+
+
