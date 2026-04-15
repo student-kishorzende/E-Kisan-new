@@ -17,6 +17,52 @@
 </head>
 <body>
 
+<!-- GOVT SCHEMES TICKER -->
+<style>
+.ticker-wrap {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 32px;
+  background: #166534;
+  border-bottom: 2px solid #22c55e;
+  overflow: hidden;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: tickerMove 35s linear infinite;
+  will-change: transform;
+}
+.ticker-item {
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  padding-right: 80px;
+  letter-spacing: 0.2px;
+}
+.ticker-item a {
+  color: #86efac;
+  text-decoration: underline;
+  font-weight: 700;
+}
+@keyframes tickerMove {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+</style>
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <!-- copy 1 -->
+    <span class="ticker-item">🌾 Explore Government Schemes for Farmers &nbsp;|&nbsp; <a href="https://agrimitrabye-kisan-vney7pb2t-student-kishorzendes-projects.vercel.app/" target="_blank" rel="noopener noreferrer">Visit AgriMitra – India's Smart Platform for Farmers &amp; Govt Schemes Designed By E-Kisan →</a> &nbsp;|&nbsp; PM-KISAN ₹6,000/year &nbsp;•&nbsp; Crop Insurance (PMFBY) &nbsp;•&nbsp; KCC Loan ~4% Interest &nbsp;•&nbsp; Irrigation 55% Subsidy &nbsp;|&nbsp; <a href="https://agrimitrabye-kisan-vney7pb2t-student-kishorzendes-projects.vercel.app/" target="_blank" rel="noopener noreferrer">Check Your Eligibility Now →</a></span>
+    <!-- copy 2 (seamless loop) -->
+    <span class="ticker-item">🌾 Explore Government Schemes for Farmers &nbsp;|&nbsp; <a href="https://agrimitrabye-kisan-vney7pb2t-student-kishorzendes-projects.vercel.app/" target="_blank" rel="noopener noreferrer">Visit AgriMitra – India's Smart Platform for Farmers &amp; Govt Schemes Designed By E-Kisan →</a> &nbsp;|&nbsp; PM-KISAN ₹6,000/year &nbsp;•&nbsp; Crop Insurance (PMFBY) &nbsp;•&nbsp; KCC Loan ~4% Interest &nbsp;•&nbsp; Irrigation 55% Subsidy &nbsp;|&nbsp; <a href="https://agrimitrabye-kisan-vney7pb2t-student-kishorzendes-projects.vercel.app/" target="_blank" rel="noopener noreferrer">Check Your Eligibility Now →</a></span>
+  </div>
+</div>
+
 <!-- NAVBAR -->
 <nav class="navbar" id="navbar">
   <div class="nav-container">
@@ -73,11 +119,11 @@
       Farm fresh. Direct to you. No middlemen, just real farmers &amp; real profits.
     </p>
     <div class="hero-cta animate-fade-up delay-3">
-      <a href="auth.html?mode=register&role=farmer" class="btn-primary btn-lg" style="background:#000;box-shadow:none">
+      <a href="auth.html?mode=register&role=farmer" class="btn-primary btn-lg" style="background:#000;box-shadow:none;color:#fff">
         <i class="fas fa-seedling"></i>
         <span data-en="Join as Farmer" data-hi="&#x0915;&#x093F;&#x0938;&#x093E;&#x0928; &#x0915;&#x0947; &#x0930;&#x0942;&#x092A; &#x092E;&#x0947;&#x0902; &#x091C;&#x0941;&#x0921;&#x093C;&#x0947;&#x0902;">Join as Farmer</span>
       </a>
-      <a href="marketplace.html" class="btn-glass btn-lg" style="background:#000">
+      <a href="marketplace.html" class="btn-glass btn-lg" style="background:#000;color:#fff">
         <i class="fas fa-store"></i>
         <span data-en="Browse Marketplace" data-hi="&#x092C;&#x093E;&#x091C;&#x093C;&#x093E;&#x0930; &#x0926;&#x0947;&#x0916;&#x0947;&#x0902;">Browse Marketplace</span>
       </a>
@@ -358,11 +404,11 @@
     <h2 data-en="Ready to Transform Agriculture?" data-hi="&#x0915;&#x0943;&#x0937;&#x093F; &#x0915;&#x094B; &#x092C;&#x0926;&#x0932;&#x0928;&#x0947; &#x0915;&#x0947; &#x0932;&#x093F;&#x090F; &#x0924;&#x0948;&#x092F;&#x093E;&#x0930; &#x0939;&#x0948;&#x0902;?">Ready to Transform Agriculture?</h2>
     <p data-en="Join thousands of farmers and customers already on E-Kisan." data-hi="E-Kisan &#x092A;&#x0930; &#x092A;&#x0939;&#x0932;&#x0947; &#x0938;&#x0947; &#x092E;&#x094C;&#x091C;&#x0942;&#x0926; &#x0939;&#x091C;&#x093C;&#x093E;&#x0930;&#x094B;&#x0902; &#x0915;&#x093F;&#x0938;&#x093E;&#x0928;&#x094B;&#x0902; &#x0914;&#x0930; &#x0917;&#x094D;&#x0930;&#x093E;&#x0939;&#x0915;&#x094B;&#x0902; &#x0938;&#x0947; &#x091C;&#x0941;&#x0921;&#x093C;&#x0947;&#x0902;&#x0964;">Join thousands of farmers and customers already on E-Kisan.</p>
     <div class="cta-buttons">
-      <a href="auth.html?mode=register&role=farmer" class="btn-primary btn-lg" style="background:#000;box-shadow:none">
+      <a href="auth.html?mode=register&role=farmer" class="btn-primary btn-lg" style="background:#000;box-shadow:none;color:#fff">
         <i class="fas fa-seedling"></i>
         <span data-en="Start as Farmer" data-hi="&#x0915;&#x093F;&#x0938;&#x093E;&#x0928; &#x0915;&#x0947; &#x0930;&#x0942;&#x092A; &#x092E;&#x0947;&#x0902; &#x0936;&#x0941;&#x0930;&#x0942; &#x0915;&#x0930;&#x0947;&#x0902;">Start as Farmer</span>
       </a>
-      <a href="auth.html?mode=register&role=customer" class="btn-glass btn-lg" style="background:#000">
+      <a href="auth.html?mode=register&role=customer" class="btn-glass btn-lg" style="background:#000;color:#fff">
         <i class="fas fa-shopping-bag"></i>
         <span data-en="Shop as Customer" data-hi="&#x0917;&#x094D;&#x0930;&#x093E;&#x0939;&#x0915; &#x0915;&#x0947; &#x0930;&#x0942;&#x092A; &#x092E;&#x0947;&#x0902; &#x0916;&#x0930;&#x0940;&#x0926;&#x093E;&#x0930;&#x0940; &#x0915;&#x0930;&#x0947;&#x0902;">Shop as Customer</span>
       </a>

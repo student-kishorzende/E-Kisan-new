@@ -142,15 +142,15 @@
         <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer">
           <input type="checkbox" style="accent-color:var(--primary)"/> Remember me
         </label>
-        <a href="#" style="color:var(--primary);font-size:13px;text-decoration:none">Forgot password?</a>
+        <a href="forgot-password.html" style="color:var(--primary);font-size:13px;text-decoration:none">Forgot password?</a>
       </div>
       <button type="submit" class="auth-submit">
         <i class="fas fa-sign-in-alt"></i> Sign In
       </button>
       <div class="auth-divider">or continue with</div>
       <div class="social-auth">
-        <button type="button" class="social-btn"><i class="fab fa-google" style="color:#ea4335"></i> Google</button>
-        <button type="button" class="social-btn"><i class="fab fa-facebook" style="color:#1877f2"></i> Facebook</button>
+        <button type="button" class="social-btn" onclick="socialLogin('google')"><i class="fab fa-google" style="color:#ea4335"></i> Google</button>
+        <button type="button" class="social-btn" onclick="socialLogin('facebook')"><i class="fab fa-facebook" style="color:#1877f2"></i> Facebook</button>
       </div>
     </form>
 
@@ -218,8 +218,85 @@
   </div>
 </div>
 <div class="toast-container" id="toastContainer"></div>
+
+<!-- Social Login Modal -->
+<div id="socialModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.7);backdrop-filter:blur(4px);align-items:center;justify-content:center">
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:36px;width:100%;max-width:400px;margin:24px;text-align:center;box-shadow:var(--shadow-green)">
+    <div id="socialModalIcon" style="font-size:48px;margin-bottom:12px"></div>
+    <h3 id="socialModalTitle" style="font-size:20px;font-weight:800;margin-bottom:8px"></h3>
+    <p style="color:var(--text3);font-size:13px;margin-bottom:24px">Enter your email to continue with social login</p>
+    <div style="position:relative;margin-bottom:16px">
+      <i class="fas fa-envelope" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text3)"></i>
+      <input type="email" id="socialEmail" placeholder="your@gmail.com" style="width:100%;background:var(--surface2);border:1px solid var(--border2);color:var(--text);padding:12px 16px 12px 44px;border-radius:10px;font-size:14px;outline:none;font-family:inherit;box-sizing:border-box"/>
+    </div>
+    <div style="position:relative;margin-bottom:20px">
+      <i class="fas fa-user" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text3)"></i>
+      <input type="text" id="socialName" placeholder="Your Name" style="width:100%;background:var(--surface2);border:1px solid var(--border2);color:var(--text);padding:12px 16px 12px 44px;border-radius:10px;font-size:14px;outline:none;font-family:inherit;box-sizing:border-box"/>
+    </div>
+    <button onclick="confirmSocialLogin()" style="width:100%;padding:13px;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;color:#fff;margin-bottom:10px" id="socialConfirmBtn"></button>
+    <button onclick="closeSocialModal()" style="width:100%;padding:11px;border:1px solid var(--border2);border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;background:none;color:var(--text3)">Cancel</button>
+  </div>
+</div>
+
 <script src="api.js"></script>
 <script src="auth.js"></script>
+<script>
+var currentSocialProvider = '';
+
+function socialLogin(provider) {
+  currentSocialProvider = provider;
+  var modal = document.getElementById('socialModal');
+  var icon = document.getElementById('socialModalIcon');
+  var title = document.getElementById('socialModalTitle');
+  var btn = document.getElementById('socialConfirmBtn');
+  if (provider === 'google') {
+    icon.innerHTML = '<i class="fab fa-google" style="color:#ea4335"></i>';
+    title.textContent = 'Continue with Google';
+    btn.style.background = '#ea4335';
+  } else {
+    icon.innerHTML = '<i class="fab fa-facebook" style="color:#fff"></i>';
+    title.textContent = 'Continue with Facebook';
+    btn.style.background = '#1877f2';
+  }
+  btn.textContent = 'Sign in with ' + (provider === 'google' ? 'Google' : 'Facebook');
+  document.getElementById('socialEmail').value = '';
+  document.getElementById('socialName').value = '';
+  modal.style.display = 'flex';
+}
+
+function closeSocialModal() {
+  document.getElementById('socialModal').style.display = 'none';
+}
+
+function confirmSocialLogin() {
+  var email = document.getElementById('socialEmail').value.trim().toLowerCase();
+  var name = document.getElementById('socialName').value.trim();
+  if (!email) { alert('Please enter your email'); return; }
+  if (!name)  { alert('Please enter your name'); return; }
+
+  var registered = [];
+  try { registered = JSON.parse(localStorage.getItem('ekisan_registered') || '[]'); } catch(e) {}
+  var existing = registered.find(function(u){ return u.email === email; });
+  var role = existing ? existing.role : 'customer';
+  var finalName = existing ? existing.name : name;
+
+  if (!existing) {
+    registered.push({ name: finalName, email: email, phone: '', password: '', role: 'customer', joinedDate: new Date().toLocaleDateString('en-IN'), social: currentSocialProvider });
+    localStorage.setItem('ekisan_registered', JSON.stringify(registered));
+  }
+
+  var session = { email: email, role: role, name: finalName, social: currentSocialProvider };
+  localStorage.setItem('ekisan_user', JSON.stringify(session));
+  closeSocialModal();
+  var routes = { farmer: 'farmer-dashboard.html', customer: 'customer-dashboard.html', admin: 'admin-dashboard.html' };
+  window.location.href = routes[role] || 'index.html';
+}
+
+// Close modal on backdrop click
+document.getElementById('socialModal').addEventListener('click', function(e){
+  if (e.target === this) closeSocialModal();
+});
+</script>
 </body>
 </html>
 

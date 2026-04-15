@@ -12,14 +12,21 @@ const makeToken = (user) => jwt.sign(
 router.post('/register', async (req, res) => {
   try {
     const { name, email, password, role, phone } = req.body;
-if (!name || !email || !password || !role)
+    if (!name || !email || !password || !role)
       return res.status(400).json({ ok: false, error: 'All fields required' });
 
     const exists = await User.findOne({ email });
-return res.status(400).json({ ok: false, error: 'Email already registered' });
+    if (exists)
+      return res.status(400).json({ ok: false, error: 'Email already registered' });
 
     const user = await User.create({ name, email, password, role, phone: phone || '' });
-res.json({ ok: true, data: { user: { id: user._id, name: user.name, email: user.email, role: user.role, phone: user.phone || '' }, token: makeToken(user) } });
+    res.status(201).json({
+      ok: true,
+      data: {
+        token: makeToken(user),
+        user: { id: user._id, name: user.name, email: user.email, role: user.role, phone: user.phone || '' }
+      }
+    });
   } catch (err) {
     res.status(500).json({ ok: false, error: err.message });
   }
@@ -31,14 +38,17 @@ router.post('/login', async (req, res) => {
     const { email, password } = req.body;
     const user = await User.findOne({ email });
     if (!user || !(await user.matchPassword(password)))
-      return res.status(401).json({ message: 'Invalid email or password' });
+      return res.status(401).json({ ok: false, error: 'Invalid email or password' });
 
     res.json({
-      token: makeToken(user),
-      user: { id: user._id, name: user.name, email: user.email, role: user.role, phone: user.phone, photo: user.photo, location: user.location }
+      ok: true,
+      data: {
+        token: makeToken(user),
+        user: { id: user._id, name: user.name, email: user.email, role: user.role, phone: user.phone || '', photo: user.photo || '', location: user.location || '' }
+      }
     });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    res.status(500).json({ ok: false, error: err.message });
   }
 });
 

@@ -80,13 +80,44 @@ function getAllOrders() {
   }
   return all;
 }
+function getFarmerStats(farmerName) {
+  // Count published products for this farmer
+  var products = 0;
+  try {
+    var published = JSON.parse(localStorage.getItem('ekisan_published_products') || '[]');
+    products = published.filter(function(p){ return p.farmerName === farmerName; }).length;
+  } catch(e){}
+  // Sum revenue from all customer orders for this farmer
+  var revenue = 0;
+  try {
+    var registered = getRegistered();
+    registered.filter(function(u){ return u.role === 'customer'; }).forEach(function(u){
+      try {
+        var orders = JSON.parse(localStorage.getItem('ekisan_orders_' + u.email) || '[]');
+        orders.forEach(function(o){
+          if ((o.farmer || '') === farmerName || (o.items && o.items.some(function(i){ return (i.farmer||'') === farmerName; }))) {
+            var amt = parseInt((o.amount||'0').replace(/[^\d]/g,'') || 0);
+            revenue += amt;
+          }
+        });
+      } catch(e){}
+    });
+  } catch(e){}
+  return { products: products, revenue: revenue > 0 ? '\u20B9' + revenue.toLocaleString('en-IN') : '\u20B90' };
+}
+
 function getRealFarmers() {
   var reg = getRegistered().filter(function(u){ return u.role === 'farmer'; });
-  if (!isDemoAdmin) return reg.map(function(u){ return { name:u.name, email:u.email, location:u.location||'India', products:0, revenue:'₹0', rating:0, status:u.farmerStatus||'Pending', joined:u.joinedDate||'Recently' }; });
+  if (!isDemoAdmin) return reg.map(function(u){
+    var stats = getFarmerStats(u.name);
+    return { name:u.name, email:u.email, location:u.location||'India', products:stats.products, revenue:stats.revenue, rating:0, status:u.farmerStatus||'Pending', joined:u.joinedDate||'Recently' };
+  });
   var merged = demoFarmers.slice();
   reg.forEach(function(u){
-    if (!merged.find(function(f){ return f.email===u.email; }))
-      merged.push({ name:u.name, email:u.email, location:u.location||'India', products:0, revenue:'₹0', rating:0, status:u.farmerStatus||'Pending', joined:u.joinedDate||'Recently' });
+    if (!merged.find(function(f){ return f.email===u.email; })) {
+      var stats = getFarmerStats(u.name);
+      merged.push({ name:u.name, email:u.email, location:u.location||'India', products:stats.products, revenue:stats.revenue, rating:0, status:u.farmerStatus||'Pending', joined:u.joinedDate||'Recently' });
+    }
   });
   return merged;
 }

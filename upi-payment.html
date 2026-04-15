@@ -205,6 +205,7 @@ function confirmPayment() {
         var orders = JSON.parse(localStorage.getItem('ekisan_orders_' + user.email) || '[]');
         var published = []; try { published = JSON.parse(localStorage.getItem('ekisan_published_products') || '[]'); } catch(e) {}
         var registered = []; try { registered = JSON.parse(localStorage.getItem('ekisan_registered') || '[]'); } catch(e) {}
+        var apiPromises = [];
         pendingOrder.items.forEach(function(item) {
           orders.unshift({ id: orderId, product: item.name, farmer: item.farmer, amount: '₹' + (item.price * item.qty), status: 'Processing', date: today, upiRef: ref });
           // Push to farmer
@@ -216,13 +217,34 @@ function confirmPayment() {
             var fo = []; try { fo = JSON.parse(localStorage.getItem('ekisan_farmer_orders_' + farmerEmail) || '[]'); } catch(e) {}
             fo.unshift({ id: orderId, customer: user.name||user.email, product: item.name, qty: item.qty, amount: '₹'+(item.price*item.qty), status: 'Processing', date: today });
             localStorage.setItem('ekisan_farmer_orders_' + farmerEmail, JSON.stringify(fo));
-            // Also save to MongoDB
-            if (typeof EkisanAPI !== 'undefined') {
-              EkisanAPI.placeOrder({ orderId: orderId, customerName: user.name||user.email, farmerEmail: farmerEmail, product: item.name, qty: item.qty, amount: '₹'+(item.price*item.qty), status: 'Processing', date: today, upiRef: ref });
-            }
             var fn = []; try { fn = JSON.parse(localStorage.getItem('ekisan_farmer_notifs_' + farmerEmail) || '[]'); } catch(e) {}
             fn.unshift({ icon: '📦', color: 'rgba(34,197,94,0.1)', title: 'New Order Received!', desc: (user.name||user.email)+' ordered '+item.qty+'x '+item.name, time: 'Just now', unread: true, ts: Date.now() });
             localStorage.setItem('ekisan_farmer_notifs_' + farmerEmail, JSON.stringify(fn));
+          }
+          // Save to MongoDB — use token from user object
+          if (typeof EkisanAPI !== 'undefined') {
+            var token = user.token || null;
+            var headers = { 'Content-Type': 'application/json' };
+            if (token) headers['Authorization'] = 'Bearer ' + token;
+            var orderPayload = {
+              orderId: orderId,
+              customerEmail: user.email,
+              customerName: user.name || user.email,
+              farmerEmail: farmerEmail || '',
+              farmerName: item.farmer || '',
+              product: item.name,
+              qty: item.qty,
+              amount: item.price * item.qty,
+              status: 'Processing',
+              date: today,
+              upiRef: ref
+            };
+            var p = fetch('http://localhost:5000/api/orders', {
+              method: 'POST',
+              headers: headers,
+              body: JSON.stringify(orderPayload)
+            }).then(function(r){ return r.json(); }).catch(function(e){ console.warn('Order API error:', e); });
+            apiPromises.push(p);
           }
         });
         localStorage.setItem('ekisan_orders_' + user.email, JSON.stringify(orders));

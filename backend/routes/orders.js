@@ -6,17 +6,31 @@ const protect = require('../middleware/auth');
 router.post('/', protect, async (req, res) => {
   try {
     const { orderId, farmerEmail, farmerName, product, qty, amount, upiRef, date } = req.body;
+    // Strip currency symbol from amount and convert to number
+    const amountNum = parseFloat(String(amount).replace(/[^\d.]/g, '')) || 0;
     const order = await Order.create({
-      orderId,
+      orderId: orderId || ('#ORD-' + Date.now().toString().slice(-6)),
       customerEmail: req.user.email,
       customerName: req.body.customerName || '',
       farmerEmail: farmerEmail || '',
       farmerName: farmerName || '',
-      product, qty, amount,
+      product, qty: qty || 1,
+      amount: amountNum,
       upiRef: upiRef || '',
-      date: date || new Date().toISOString().slice(0,10)
+      date: date || new Date().toISOString().slice(0, 10)
     });
-    res.status(201).json(order);
+    res.status(201).json({ ok: true, data: order });
+  } catch (err) {
+    res.status(500).json({ ok: false, error: err.message });
+  }
+});
+
+// GET /api/orders/all — admin only (must be before /:orderId)
+router.get('/all', protect, async (req, res) => {
+  try {
+    if (req.user.role !== 'admin') return res.status(403).json({ message: 'Forbidden' });
+    const orders = await Order.find().sort({ createdAt: -1 });
+    res.json(orders);
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
@@ -47,23 +61,12 @@ router.put('/:orderId/status', protect, async (req, res) => {
   try {
     const { status } = req.body;
     const order = await Order.findOneAndUpdate(
-      { orderId: req.params.orderId, farmerEmail: req.user.email },
+      { orderId: req.params.orderId },
       { status },
       { new: true }
     );
     if (!order) return res.status(404).json({ message: 'Order not found' });
-    res.json(order);
-  } catch (err) {
-    res.status(500).json({ message: err.message });
-  }
-});
-
-// GET /api/orders/all — admin only
-router.get('/all', protect, async (req, res) => {
-  try {
-    if (req.user.role !== 'admin') return res.status(403).json({ message: 'Forbidden' });
-    const orders = await Order.find().sort({ createdAt: -1 });
-    res.json(orders);
+    res.json({ ok: true, data: order });
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
